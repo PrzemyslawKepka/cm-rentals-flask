@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Chiang Mai Rentals — Browse{% endblock %}
+
+{% block map_head %}
+  {{ map_head | safe }}
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero__content">
+      <h1>Chiang Mai monthly rentals</h1>
+      <p>
+        Browse curated long-term rental listings in Chiang Mai. Use the filters to
+        locate properties that match your budget and availability needs, then open each
+        listing to see full details, photos, and contact links.
+      </p>
+    </div>
+  </section>
+
+  <section class="filters">
+    <form method="get" class="filters__form">
+      <div class="filter-group">
+        <label for="price_min">Price from (THB)</label>
+        <input
+          type="number"
+          id="price_min"
+          name="price_min"
+          min="{{ price_min }}"
+          max="{{ price_max }}"
+          value="{{ selected_price_min }}"
+        >
+      </div>
+      <div class="filter-group">
+        <label for="price_max">Price to (THB)</label>
+        <input
+          type="number"
+          id="price_max"
+          name="price_max"
+          min="{{ price_min }}"
+          max="{{ price_max }}"
+          value="{{ selected_price_max }}"
+        >
+      </div>
+      <div class="filter-group filter-group--checkboxes">
+        <span>Status</span>
+        {% for status in status_options %}
+          <label>
+            <input
+              type="checkbox"
+              name="status"
+              value="{{ status }}"
+              {% if status in selected_statuses %}checked{% endif %}
+            >
+            {{ status }}
+          </label>
+        {% endfor %}
+      </div>
+      <div class="filter-group filter-group--actions">
+        <button type="submit" class="btn btn--primary">Apply filters</button>
+        <a href="{{ url_for('main.index') }}" class="btn btn--secondary">Reset</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="map-section">
+    <h2>Interactive map</h2>
+    <div class="map-embed">
+      {{ map_html | safe }}
+    </div>
+    <p class="legend">
+      <span class="legend__item legend__item--green">Green — Availability confirmed</span>
+      <span class="legend__item legend__item--orange">Orange — Availability TBD</span>
+      <span class="legend__item legend__item--red">Red — Fully booked</span>
+    </p>
+  </section>
+
+  <section class="listings-table">
+    <h2>Listings overview</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Listing</th>
+            <th>Price (THB)</th>
+            <th>Status</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for listing in properties %}
+            <tr>
+              <td>
+                <div class="listing-summary">
+                  {% if listing.image_url %}
+                    <img src="{{ listing.image_url }}" alt="{{ listing.title }}">
+                  {% endif %}
+                  <div>
+                    <strong>{{ listing.title }}</strong><br>
+                    <a href="{{ listing.listing_url }}" target="_blank" rel="noopener">Original listing</a><br>
+                    <a href="{{ listing.google_maps_url }}" target="_blank" rel="noopener">Google Maps</a>
+                  </div>
+                </div>
+              </td>
+              <td>
+                {% if listing.price is not none %}
+                  {{ "{:,}".format(listing.price) }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td>
+                {% if listing.status_label %}
+                  <span class="status-pill status-pill--{{ listing.status_label|lower|replace(' ', '-') }}">
+                    {{ listing.status_label }}
+                  </span>
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td>
+                {{ listing.description or "No description" }}
+              </td>
+              <td>
+                <a class="btn btn--primary btn--small" href="{{ url_for('main.listing_detail', slug=listing.slug) }}">
+                  See details
+                </a>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="5" class="empty-state">
+                No listings match the current filters. Try adjusting the price range or status.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
+

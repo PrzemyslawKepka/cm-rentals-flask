@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}{{ listing.title }} — Chiang Mai Rentals{% endblock %}
+
+{% block map_head %}
+  {{ map_head | safe }}
+{% endblock %}
+
+{% block content %}
+  <nav class="breadcrumb">
+    <a href="{{ url_for('main.index') }}">← Back to all listings</a>
+  </nav>
+
+  <section class="listing-detail">
+    <div class="listing-detail__header">
+      <h1>{{ listing.title }}</h1>
+      {% if listing.status_label %}
+        <span class="status-pill status-pill--{{ listing.status_label|lower|replace(' ', '-') }}">
+          {{ listing.status_label }}
+        </span>
+      {% endif %}
+    </div>
+
+    <div class="listing-detail__meta">
+      {% if listing.price is not none %}
+        <div class="meta-item">
+          <span class="meta-label">Monthly price</span>
+          <span class="meta-value">{{ "{:,}".format(listing.price) }} THB</span>
+        </div>
+      {% endif %}
+      {% if listing.contract_length %}
+        <div class="meta-item">
+          <span class="meta-label">Contract length</span>
+          <span class="meta-value">{{ listing.contract_length }} months</span>
+        </div>
+      {% endif %}
+      {% if listing.has_a_desk is not none %}
+        <div class="meta-item">
+          <span class="meta-label">Workspace</span>
+          <span class="meta-value">{{ "Has a desk" if listing.has_a_desk else "No desk available" }}</span>
+        </div>
+      {% endif %}
+      {% if listing.date_added %}
+        <div class="meta-item">
+          <span class="meta-label">Added on</span>
+          <span class="meta-value">{{ listing.date_added }}</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="listing-detail__layout">
+      <div class="listing-detail__content">
+        {% if listing.description %}
+          <p class="lead">{{ listing.description }}</p>
+        {% endif %}
+
+        {% if listing.status_details %}
+          <div class="card">
+            <h2>Availability update</h2>
+            <p>{{ listing.status_details }}</p>
+          </div>
+        {% endif %}
+
+        <div class="card">
+          <h2>Links</h2>
+          <ul class="link-list">
+            {% if listing.listing_url %}
+              <li><a href="{{ listing.listing_url }}" target="_blank" rel="noopener">View original listing</a></li>
+            {% endif %}
+            {% if listing.google_maps_url %}
+              <li><a href="{{ listing.google_maps_url }}" target="_blank" rel="noopener">Open in Google Maps</a></li>
+            {% endif %}
+          </ul>
+        </div>
+
+        {% if listing.gallery_images %}
+          <div class="gallery">
+            <h2>Photo gallery</h2>
+            <div class="gallery__grid">
+              {% for image in listing.gallery_images %}
+                <figure class="gallery__item">
+                  <img src="{{ image }}" alt="{{ listing.title }} photo {{ loop.index }}">
+                </figure>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      <aside class="listing-detail__sidebar">
+        <h2>Location</h2>
+        <div class="map-embed map-embed--small">
+          {{ map_html | safe }}
+        </div>
+      </aside>
+    </div>
+  </section>
+{% endblock %}
+

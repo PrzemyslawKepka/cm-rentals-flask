@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    >
+    <title>{% block title %}Chiang Mai Rentals{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/app_logo.png') }}">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+      integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpcOBv6n0n0xYhPOY1IW1T2rMUi8XWZ0R8wCKguN9XlHwbsPcyN7iV+IXtw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/modern-css-reset/1.4.0/reset.min.css"
+      integrity="sha512-qV5HXMf4h+igOSyukDjG3XXqjMp79vqwvTxvj0lC2pypcvOjm7XgAojuG3morssaW3BwtmGhlVaSudww9+OK2w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block map_head %}{% endblock %}
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="{{ url_for('main.index') }}" class="site-header__brand">
+          <img src="{{ url_for('static', filename='images/app_logo.png') }}" alt="Chiang Mai Rentals logo">
+          <span>Chiang Mai Rentals</span>
+        </a>
+        <nav class="site-header__nav">
+          <a href="{{ url_for('main.index') }}">Browse listings</a>
+        </nav>
+      </div>
+    </header>
+    <main class="site-main">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <p>&copy; {{ current_year | default(2025) }} CM Rentals. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
+
