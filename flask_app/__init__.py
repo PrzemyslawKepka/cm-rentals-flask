@@ -1,10 +1,16 @@
 """Flask application factory."""
-import os
-from flask import Flask
-from dotenv import load_dotenv
 
-from .config import get_config
-from .services.properties import PropertyService
+import os
+
+from dotenv import load_dotenv
+from flask import Flask
+
+# Load environment variables BEFORE importing config
+# This ensures .env values are available when Config class attributes are evaluated
+load_dotenv()
+
+from .config import get_config  # noqa: E402
+from .services.properties import PropertyService  # noqa: E402
 
 
 def create_app(config_name: str = None) -> Flask:
@@ -16,12 +22,10 @@ def create_app(config_name: str = None) -> Flask:
     Returns:
         Configured Flask application instance
     """
-    # Load environment variables BEFORE creating app
-    load_dotenv()
 
     # Determine configuration
     if config_name is None:
-        config_name = os.environ.get('FLASK_ENV', 'development')
+        config_name = os.environ.get("FLASK_ENV", "development")
 
     app = Flask(
         __name__,
@@ -35,23 +39,23 @@ def create_app(config_name: str = None) -> Flask:
 
     # Initialize services with config values
     property_service = PropertyService(
-        supabase_url=app.config.get('SUPABASE_URL'),
-        supabase_key=app.config.get('SUPABASE_KEY'),
-        schema=app.config.get('SUPABASE_SCHEMA'),
-        data_table=app.config.get('SUPABASE_PROPERTIES_TABLE'),
-        default_location_table=app.config.get('SUPABASE_DEFAULT_LOCATION_TABLE'),
-        cache_ttl=app.config.get('PROPERTY_SERVICE_CACHE_TTL'),
+        supabase_url=app.config.get("SUPABASE_URL"),
+        supabase_key=app.config.get("SUPABASE_KEY"),
+        schema=app.config.get("SUPABASE_SCHEMA"),
+        data_table=app.config.get("SUPABASE_PROPERTIES_TABLE"),
+        default_location_table=app.config.get("SUPABASE_DEFAULT_LOCATION_TABLE"),
+        cache_ttl=app.config.get("PROPERTY_SERVICE_CACHE_TTL"),
     )
 
     # Store service in app extensions (proper Flask pattern)
     app.extensions = app.extensions or {}
-    app.extensions['property_service'] = property_service
+    app.extensions["property_service"] = property_service
 
     # Register blueprints
-    from .views import bp as main_bp
     from .errors import errors_bp
+    from .views import bp as main_bp
 
-    app.register_blueprint(main_bp, url_prefix='/')
+    app.register_blueprint(main_bp, url_prefix="/")
     app.register_blueprint(errors_bp)
 
     # Context processors
