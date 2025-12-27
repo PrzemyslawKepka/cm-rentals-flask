@@ -6,27 +6,17 @@ from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional
 
 import pandas as pd
-from dotenv import load_dotenv
 from slugify import slugify
 from supabase import Client, create_client
 
-load_dotenv()
+from flask_app.constants import STATUS_LABELS, STATUS_COLORS
 
 
-DEFAULT_SCHEMA = os.getenv("SUPABASE_SCHEMA", "public")
-DEFAULT_DATA_TABLE = os.getenv("SUPABASE_PROPERTIES_TABLE", "properties_CM_pub")
-DEFAULT_DEFAULT_LOCATION_TABLE = os.getenv(
-    "SUPABASE_DEFAULT_LOCATION_TABLE", "default_location_CM_pub"
-)
-CACHE_TTL_SECONDS = int(os.getenv("PROPERTY_SERVICE_CACHE_TTL", "300"))
-
-
-STATUS_LABELS = {
-    0: "Full",
-    1: "Free rooms",
-    2: "TBD",
-}
-STATUS_COLORS = {0: "red", 1: "green", 2: "orange"}
+# Default configuration values (can be overridden via constructor)
+DEFAULT_SCHEMA = "public"
+DEFAULT_DATA_TABLE = "properties_CM_pub"
+DEFAULT_DEFAULT_LOCATION_TABLE = "default_location_CM_pub"
+DEFAULT_CACHE_TTL = 300  # 5 minutes
 
 
 @dataclass(slots=True)
@@ -59,6 +49,12 @@ class Property:
 
 
 class PropertyService:
+    """Service for managing property data from Supabase.
+
+    Handles fetching, caching, and filtering property listings.
+    Implements a simple time-based cache to reduce database calls.
+    """
+
     def __init__(
         self,
         supabase_url: str | None = None,
@@ -66,18 +62,30 @@ class PropertyService:
         schema: str = DEFAULT_SCHEMA,
         data_table: str = DEFAULT_DATA_TABLE,
         default_location_table: str = DEFAULT_DEFAULT_LOCATION_TABLE,
+        cache_ttl: int = DEFAULT_CACHE_TTL,
     ) -> None:
-        self.supabase_url = supabase_url or os.getenv("SUPABASE_URL")
-        self.supabase_key = supabase_key or os.getenv("SUPABASE_KEY")
+        """Initialize the PropertyService.
+
+        Args:
+            supabase_url: Supabase project URL
+            supabase_key: Supabase anonymous key
+            schema: Database schema name
+            data_table: Properties table name
+            default_location_table: Default location table name
+            cache_ttl: Cache time-to-live in seconds
+        """
+        self.supabase_url = supabase_url
+        self.supabase_key = supabase_key
         if not self.supabase_url or not self.supabase_key:
             raise RuntimeError(
                 "Supabase credentials are not configured. "
-                "Set SUPABASE_URL and SUPABASE_KEY environment variables."
+                "Set SUPABASE_URL and SUPABASE_KEY environment variables or pass them to constructor."
             )
 
         self.schema = schema
         self.data_table = data_table
         self.default_location_table = default_location_table
+        self.cache_ttl = cache_ttl
         self._client: Optional[Client] = None
         self._cache: Dict[str, tuple[float, Any]] = {}
 
@@ -88,16 +96,18 @@ class PropertyService:
         return self._client
 
     def _get_cached(self, key: str) -> Any | None:
+        """Get value from cache if not expired."""
         cached = self._cache.get(key)
         if not cached:
             return None
         timestamp, value = cached
-        if time.time() - timestamp > CACHE_TTL_SECONDS:
+        if time.time() - timestamp > self.cache_ttl:
             self._cache.pop(key, None)
             return None
         return value
 
     def _set_cached(self, key: str, value: Any) -> None:
+        """Store value in cache with current timestamp."""
         self._cache[key] = (time.time(), value)
 
     def list_properties(self, *, refresh: bool = False) -> List[Property]:
@@ -115,8 +125,28 @@ class PropertyService:
         return properties
 
     def get_property_by_slug(self, slug: str) -> Property | None:
+        """Get a property by slug.
+
+        Uses per-property caching to avoid iterating through all properties
+        on every lookup.
+
+        Args:
+            slug: The property slug to search for
+
+        Returns:
+            Property object if found, None otherwise
+        """
+        # Check per-property cache first
+        cache_key = f"property_{slug}"
+        cached = self._get_cached(cache_key)
+        if cached is not None:
+            return cached
+
+        # Fall back to searching all properties
         for prop in self.list_properties():
             if prop.slug == slug:
+                # Cache individual property for faster future lookups
+                self._set_cached(cache_key, prop)
                 return prop
         return None
 

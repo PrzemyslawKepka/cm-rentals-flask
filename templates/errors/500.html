@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error — Chiang Mai Rentals{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero__content" style="text-align: center; padding: 60px 20px;">
+      <h1 style="font-size: 72px; margin-bottom: 20px;">500</h1>
+      <h2 style="margin-bottom: 20px;">Internal Server Error</h2>
+      <p style="margin-bottom: 30px; color: #666;">
+        Something went wrong on our end. We're working to fix it.
+      </p>
+      <p>
+        <a href="{{ url_for('main.index') }}" style="display: inline-block; padding: 12px 24px; background-color: #2563eb; color: white; text-decoration: none; border-radius: 4px;">
+          Return to Listings
+        </a>
+      </p>
+    </div>
+  </section>
+{% endblock %}

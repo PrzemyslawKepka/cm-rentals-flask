@@ -5,3 +5,8 @@ __pycache__/
 *$py.class
 .DS_Store
 SEO_*
+
+# IDE and editor files
+*.code-workspace
+.vscode/
+.idea/

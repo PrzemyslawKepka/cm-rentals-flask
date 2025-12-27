@@ -18,7 +18,8 @@ bp = Blueprint("main", __name__)
 
 
 def _property_service() -> PropertyService:
-    service = current_app.config.get("PROPERTY_SERVICE")
+    """Get property service from app extensions."""
+    service = current_app.extensions.get('property_service')
     if not service:
         raise RuntimeError("Property service is not configured on the Flask app.")
     return service
@@ -36,6 +37,16 @@ def index():
     query_max = _parse_int(request.args.get("price_max"))
     selected_statuses = request.args.getlist("status")
 
+    # Validate price range (reasonable limits: 0 to 1,000,000 THB)
+    query_min = _validate_price(query_min, 0, 1000000)
+    query_max = _validate_price(query_max, 0, 1000000)
+
+    # Get valid status options and validate selected statuses
+    status_options = sorted(
+        {prop.status_label for prop in all_properties if prop.status_label}
+    )
+    selected_statuses = _validate_statuses(selected_statuses, set(status_options))
+
     filtered_properties = service.filter_properties(
         min_price=query_min or price_min,
         max_price=query_max or price_max,
@@ -51,10 +62,6 @@ def index():
         property_service=service,
         default_location=default_location,
         detail_url_by_slug=detail_urls,
-    )
-
-    status_options = sorted(
-        {prop.status_label for prop in all_properties if prop.status_label}
     )
 
     return render_template(
@@ -106,10 +113,48 @@ def _get_price_range(properties: Iterable[Property]) -> Tuple[int, int]:
 
 
 def _parse_int(value: str | None) -> int | None:
+    """Parse string to integer, returning None if invalid.
+
+    Args:
+        value: String value to parse
+
+    Returns:
+        Integer value or None if parsing fails
+    """
     if value in (None, "", "None"):
         return None
     try:
         return int(value)
     except (TypeError, ValueError):
         return None
+
+
+def _validate_price(value: int | None, min_val: int, max_val: int) -> int | None:
+    """Validate price is within acceptable range.
+
+    Args:
+        value: Price value to validate
+        min_val: Minimum allowed price
+        max_val: Maximum allowed price
+
+    Returns:
+        Validated price clamped to valid range, or None if value is None
+    """
+    if value is None:
+        return None
+    # Clamp to valid range
+    return max(min_val, min(value, max_val))
+
+
+def _validate_statuses(statuses: list[str], valid_options: set[str]) -> list[str]:
+    """Filter out invalid status values.
+
+    Args:
+        statuses: List of status values to validate
+        valid_options: Set of valid status options
+
+    Returns:
+        List containing only valid status values
+    """
+    return [s for s in statuses if s.lower() in {opt.lower() for opt in valid_options}]
 
