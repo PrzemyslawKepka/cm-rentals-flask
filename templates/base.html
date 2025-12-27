@@ -7,7 +7,9 @@
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     >
     <title>{% block title %}Chiang Mai Rentals{% endblock %}</title>
+    {% if config.get('APP_LOGO_EXISTS', False) %}
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/app_logo.png') }}">
+    {% endif %}
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
@@ -30,7 +32,9 @@
     <header class="site-header">
       <div class="site-header__inner">
         <a href="{{ url_for('main.index') }}" class="site-header__brand">
+          {% if config.get('APP_LOGO_EXISTS', False) %}
           <img src="{{ url_for('static', filename='images/app_logo.png') }}" alt="Chiang Mai Rentals logo">
+          {% endif %}
           <span>Chiang Mai Rentals</span>
         </a>
         <nav class="site-header__nav">

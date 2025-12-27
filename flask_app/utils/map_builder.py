@@ -5,6 +5,7 @@ from typing import Iterable, Optional
 
 import folium
 
+from flask_app.constants import DEFAULT_LATITUDE, DEFAULT_LONGITUDE, DEFAULT_MAP_ZOOM
 from flask_app.services.properties import DefaultLocation, Property, PropertyService
 
 
@@ -17,7 +18,24 @@ def build_map_html(
     highlighted_slug: str | None = None,
     width: str = "100%",
     height: str = "600px",
-) -> str:
+) -> dict[str, str]:
+    """Build Folium map and extract HTML components.
+
+    Generates an interactive Folium map with property markers and extracts
+    the necessary HTML/CSS/JS components to embed in a Flask template.
+
+    Args:
+        properties: Properties to display on the map
+        property_service: Service for accessing property data and utilities
+        default_location: Optional default location to mark on map
+        detail_url_by_slug: Mapping of property slugs to their detail page URLs
+        highlighted_slug: Optional slug of property to highlight with special icon
+        width: Map width (CSS dimension)
+        height: Map height (CSS dimension)
+
+    Returns:
+        Dictionary with 'head' (CSS/JS to inject in <head>) and 'body' (map HTML/scripts)
+    """
     properties = list(properties)
     if properties:
         center_lat = sum(prop.latitude for prop in properties) / len(properties)
@@ -26,10 +44,10 @@ def build_map_html(
         center_lat = default_location.latitude
         center_lon = default_location.longitude
     else:
-        center_lat, center_lon = 18.796143, 98.979263  # Chiang Mai fallback
+        center_lat, center_lon = DEFAULT_LATITUDE, DEFAULT_LONGITUDE
 
     fmap = folium.Map(
-        location=[center_lat, center_lon], zoom_start=13, control_scale=True
+        location=[center_lat, center_lon], zoom_start=DEFAULT_MAP_ZOOM, control_scale=True
     )
 
     if default_location:
