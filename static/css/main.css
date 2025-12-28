@@ -120,6 +120,7 @@ a:hover {
 
 .hero {
   margin-bottom: 2rem;
+  scroll-margin-top: 80px;
 }
 
 .hero__content h1 {
@@ -136,6 +137,7 @@ a:hover {
   box-shadow:
     0 -10px 15px -15px rgba(15, 23, 42, 0.3),
     0 20px 25px -20px rgba(15, 23, 42, 0.45);
+  scroll-margin-top: calc(80px - 1.5rem);
 }
 
 .filters__form {
@@ -242,6 +244,11 @@ a:hover {
   padding: 1.5rem;
   margin-bottom: 2.5rem;
   box-shadow: 0 30px 35px -32px rgba(15, 23, 42, 0.45);
+  scroll-margin-top: calc(80px - 1.5rem);
+}
+
+.listings-table {
+  scroll-margin-top: 80px;
 }
 
 .filters h2,
@@ -528,6 +535,7 @@ tbody tr:nth-child(odd) {
   padding: 2rem;
   margin-top: 2.5rem;
   box-shadow: 0 24px 32px -28px rgba(15, 23, 42, 0.45);
+  scroll-margin-top: calc(80px - 2rem);
 }
 
 .contact-section h2 {
