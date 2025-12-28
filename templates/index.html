@@ -97,8 +97,10 @@
                     <img src="{{ listing.image_url }}" alt="{{ listing.title }}">
                   {% endif %}
                   <div>
-                    <strong>{{ listing.title }}</strong><br>
-                    <a href="{{ listing.listing_url }}" target="_blank" rel="noopener">Original listing</a><br>
+                    <a class="listing-title-link" href="{{ url_for('main.listing_detail', slug=listing.slug) }}">
+                      <strong>{{ listing.title }}</strong>
+                    </a><br>
+                    <a href="{{ listing.listing_url }}" target="_blank" rel="noopener">Website</a><br>
                     <a href="{{ listing.google_maps_url }}" target="_blank" rel="noopener">Google Maps</a>
                   </div>
                 </div>
