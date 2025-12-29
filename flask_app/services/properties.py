@@ -231,10 +231,7 @@ class PropertyService:
     def _build_slug(self, row: Dict[str, Any]) -> str:
         base_title = row.get("slug") or row.get("title") or "listing"
         base_slug = slugify(base_title)
-        identifier = row.get("slug_id") or row.get("id")
-        if identifier is None:
-            identifier = str(abs(hash(base_slug)) % 1_000_000)
-        return f"{base_slug}-{identifier}"
+        return base_slug
 
 
     @staticmethod
