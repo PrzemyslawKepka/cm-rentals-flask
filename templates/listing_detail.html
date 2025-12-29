@@ -73,15 +73,11 @@
           </ul>
         </div>
 
-        {% if listing.gallery_images %}
-          <div class="gallery">
-            <h2>Photo gallery</h2>
-            <div class="gallery__grid">
-              {% for image in listing.gallery_images %}
-                <figure class="gallery__item">
-                  <img src="{{ image }}" alt="{{ listing.title }} photo {{ loop.index }}">
-                </figure>
-              {% endfor %}
+        {% if listing.image_url %}
+          <div class="property-image">
+            <h2>Photo</h2>
+            <div class="property-image__container">
+              <img src="{{ listing.image_url }}" alt="{{ listing.title }}">
             </div>
           </div>
         {% endif %}

@@ -41,7 +41,6 @@ class Property:
     status_label: str | None
     status_details: str | None
     image_url: str | None
-    gallery_images: tuple[str, ...]
     contract_length: int | None
     has_a_desk: bool | None
     date_added: str | None
@@ -202,7 +201,6 @@ class PropertyService:
         status_code = self._coerce_status_code(row)
         status_label = STATUS_LABELS.get(status_code)
 
-        gallery_images = self._extract_gallery(row)
         slug = self._build_slug(row)
         date_added = None
         if row.get("date_added"):
@@ -224,7 +222,6 @@ class PropertyService:
             status_label=status_label,
             status_details=row.get("mid_Sep_status"),
             image_url=row.get("image_url"),
-            gallery_images=tuple(gallery_images),
             contract_length=self._safe_int(row.get("contract_length")),
             has_a_desk=self._safe_bool(row.get("has_a_desk")),
             date_added=date_added,
@@ -239,39 +236,6 @@ class PropertyService:
             identifier = str(abs(hash(base_slug)) % 1_000_000)
         return f"{base_slug}-{identifier}"
 
-    @staticmethod
-    def _extract_gallery(row: Dict[str, Any]) -> List[str]:
-        gallery_candidates = [
-            row.get("image_gallery"),
-            row.get("gallery_images"),
-            row.get("additional_images"),
-            row.get("images"),
-        ]
-        images: List[str] = []
-        for candidate in gallery_candidates:
-            if not candidate:
-                continue
-            if isinstance(candidate, list):
-                images.extend([str(item) for item in candidate if item])
-            elif isinstance(candidate, str):
-                parts = [
-                    part.strip()
-                    for part in candidate.replace(";", ",").split(",")
-                    if part.strip()
-                ]
-                images.extend(parts)
-        # Remove duplicates while preserving order
-        seen = set()
-        deduped: List[str] = []
-        for img in images:
-            if img not in seen:
-                deduped.append(img)
-                seen.add(img)
-        # Ensure the primary image is first if not already
-        primary = row.get("image_url")
-        if primary and primary not in deduped:
-            deduped.insert(0, primary)
-        return deduped or ([primary] if primary else [])
 
     @staticmethod
     def _safe_int(value: Any) -> Optional[int]:

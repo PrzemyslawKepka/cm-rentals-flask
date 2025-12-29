@@ -506,28 +506,23 @@ tbody tr:nth-child(odd) {
   gap: 0.5rem;
 }
 
-.gallery {
+.property-image {
   margin-top: 2rem;
 }
 
-.gallery__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+.property-image__container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 600px;
   margin-top: 1rem;
 }
 
-.gallery__item {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 180px;
-}
-
-.gallery__item img {
+.property-image img {
   width: 100%;
-  max-height: 350px;
+  max-width: 600px;
+  height: auto;
+  max-height: 400px;
   object-fit: contain;
   border-radius: 16px;
   box-shadow: 0 20px 35px -26px rgba(15, 23, 42, 0.75);
