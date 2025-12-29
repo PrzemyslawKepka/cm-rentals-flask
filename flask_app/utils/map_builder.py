@@ -88,6 +88,42 @@ def build_map_html(
     head_match = re.search(r"<head>(.*?)</head>", full_html, re.DOTALL)
     head_content = head_match.group(1) if head_match else ""
 
+    # Inject additional CSS to force map containment and override Folium's positioning
+    # Using aggressive !important rules to override any inline styles from Folium
+    containment_css = f"""
+    <style>
+        .map-embed {{
+            position: relative !important;
+            display: block !important;
+            width: 100% !important;
+            height: {height} !important;
+            max-height: {height} !important;
+            overflow: hidden !important;
+            contain: layout size !important;
+        }}
+        .map-embed > div {{
+            position: relative !important;
+            width: 100% !important;
+            height: 100% !important;
+        }}
+        .map-embed .folium-map {{
+            width: 100% !important;
+            height: 100% !important;
+            max-height: {height} !important;
+        }}
+        .map-embed .leaflet-container {{
+            width: 100% !important;
+            height: 100% !important;
+            max-height: {height} !important;
+        }}
+        .map-section {{
+            position: relative !important;
+            display: block !important;
+        }}
+    </style>
+    """
+    head_content += containment_css
+
     # Extract body content (map div) and scripts that come after </body>
     # Folium puts initialization scripts after </body>, so we need to get both
     body_match = re.search(r"<body>(.*?)</body>", full_html, re.DOTALL)

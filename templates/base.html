@@ -10,6 +10,8 @@
     {% if config.get('APP_LOGO_EXISTS', False) %}
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/app_logo.png') }}">
     {% endif %}
+    <!-- Temporarily disabled CSS resets to debug sticky positioning -->
+    <!--
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
@@ -24,21 +26,30 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     >
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v={{ range(1, 10000) | random }}">
     {% block map_head %}{% endblock %}
     {% block extra_head %}{% endblock %}
   </head>
   <body>
     <header class="site-header">
       <div class="site-header__inner">
-        <a href="{{ url_for('main.index') }}" class="site-header__brand">
-          {% if config.get('APP_LOGO_EXISTS', False) %}
-          <img src="{{ url_for('static', filename='images/app_logo.png') }}" alt="Chiang Mai Rentals logo">
-          {% endif %}
-          <span>Chiang Mai Rentals</span>
-        </a>
-        <nav class="site-header__nav">
-          <a href="{{ url_for('main.index') }}">Browse listings</a>
+        <div class="site-header__left">
+          <a href="{{ url_for('main.index') }}" class="site-header__brand">
+            {% if config.get('APP_LOGO_EXISTS', False) %}
+            <img src="{{ url_for('static', filename='images/app_logo.png') }}" alt="Chiang Mai Rentals logo">
+            {% endif %}
+            <span>Chiang Mai Rentals</span>
+          </a>
+          <nav class="site-header__nav">
+            <a href="#overview">Overview</a>
+            <a href="#filters">Filters</a>
+            <a href="#map">Map</a>
+            <a href="#listings">Listings</a>
+          </nav>
+        </div>
+        <nav class="site-header__nav-right">
+          <a href="#contact">Contact</a>
         </nav>
       </div>
     </header>
