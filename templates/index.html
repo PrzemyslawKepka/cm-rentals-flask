@@ -101,7 +101,11 @@
                     <a class="listing-title-link" href="{{ url_for('main.listing_detail', slug=listing.slug) }}">
                       <strong>{{ listing.title }}</strong>
                     </a><br>
-                    <a href="{{ listing.listing_url }}" target="_blank" rel="noopener">Website</a><br>
+                    {% if listing.listing_url %}
+                      <a href="{{ listing.listing_url }}" target="_blank" rel="noopener">Website</a>
+                    {% else %}
+                      <span class="no-website">no official website</span>
+                    {% endif %}<br>
                     <a href="{{ listing.google_maps_url }}" target="_blank" rel="noopener">Google Maps</a>
                   </div>
                 </div>
