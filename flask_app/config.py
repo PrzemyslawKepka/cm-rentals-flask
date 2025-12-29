@@ -21,6 +21,11 @@ class Config:
         "SUPABASE_DEFAULT_LOCATION_TABLE", "default_location_CM_pub"
     )
 
+    # Map settings
+    SHOW_DEFAULT_LOCATION_ON_MAP: bool = os.environ.get(
+        "SHOW_DEFAULT_LOCATION_ON_MAP", "false"
+    ).lower() in ("true", "1", "yes")
+
     # Cache settings
     PROPERTY_SERVICE_CACHE_TTL: int = int(
         os.environ.get("PROPERTY_SERVICE_CACHE_TTL", "300")

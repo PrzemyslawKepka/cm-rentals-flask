@@ -31,7 +31,11 @@ def index():
     all_properties = service.list_properties()
 
     price_min, price_max = _get_price_range(all_properties)
-    default_location = service.get_default_location()
+
+    # Only fetch and show default location if enabled in config
+    default_location = None
+    if current_app.config.get('SHOW_DEFAULT_LOCATION_ON_MAP', False):
+        default_location = service.get_default_location()
 
     query_min = _parse_int(request.args.get("price_min"))
     query_max = _parse_int(request.args.get("price_max"))
@@ -85,7 +89,11 @@ def listing_detail(slug: str):
     if not listing:
         abort(404)
 
-    default_location = service.get_default_location()
+    # Only fetch and show default location if enabled in config
+    default_location = None
+    if current_app.config.get('SHOW_DEFAULT_LOCATION_ON_MAP', False):
+        default_location = service.get_default_location()
+
     detail_urls = {listing.slug: url_for("main.listing_detail", slug=listing.slug)}
 
     map_data = build_map_html(
