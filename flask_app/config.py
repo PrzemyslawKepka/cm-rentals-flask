@@ -20,6 +20,9 @@ class Config:
     SUPABASE_DEFAULT_LOCATION_TABLE: str = os.environ.get(
         "SUPABASE_DEFAULT_LOCATION_TABLE", "default_location_CM_pub"
     )
+    SUPABASE_AVAILABILITY_TABLE: str = os.environ.get(
+        "SUPABASE_AVAILABILITY_TABLE", "availability_CM_pub"
+    )
 
     # Map settings
     SHOW_DEFAULT_LOCATION_ON_MAP: bool = os.environ.get(

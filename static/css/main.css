@@ -506,6 +506,40 @@ tbody tr:nth-child(odd) {
   gap: 0.5rem;
 }
 
+.availability-history {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.availability-record {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+}
+
+.availability-record__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.availability-record__date {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.availability-record__description {
+  margin: 0;
+  color: #334155;
+  line-height: 1.6;
+}
+
 .property-image {
   margin-top: 2rem;
 }

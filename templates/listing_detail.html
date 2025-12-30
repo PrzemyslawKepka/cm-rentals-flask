@@ -54,10 +54,24 @@
           <p class="lead">{{ listing.description }}</p>
         {% endif %}
 
-        {% if listing.status_details %}
+        {% if listing.availability_records %}
           <div class="card">
-            <h2>Availability update</h2>
-            <p>{{ listing.status_details }}</p>
+            <h2>Availability history</h2>
+            <div class="availability-history">
+              {% for record in listing.availability_records %}
+                <div class="availability-record">
+                  <div class="availability-record__header">
+                    <span class="status-pill status-pill--{{ 'free-rooms' if record.avail_flag == 1 else 'full' }}">
+                      {{ 'Free rooms' if record.avail_flag == 1 else 'Full' }}
+                    </span>
+                    <span class="availability-record__date">{{ record.status_dte }}</span>
+                  </div>
+                  {% if record.description %}
+                    <p class="availability-record__description">{{ record.description }}</p>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
           </div>
         {% endif %}
 
