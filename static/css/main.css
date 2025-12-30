@@ -452,7 +452,7 @@ tbody tr:nth-child(odd) {
   gap: 1rem;
   justify-content: space-between;
   flex-wrap: wrap;
-  padding: 0.75rem 1.5rem 0.5rem;
+  padding: 0.1rem 1.5rem 0.5rem;
 }
 
 .listing-detail__header h1 {
