@@ -492,7 +492,7 @@ tbody tr:nth-child(odd) {
   padding: 0 1.5rem 1.5rem;
 }
 
-.lead {
+.listing-description {
   font-size: 1.5rem;
   color: #1e293b;
   margin: 0.5rem 0 0;
