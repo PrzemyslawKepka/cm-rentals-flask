@@ -436,7 +436,7 @@ tbody tr:nth-child(odd) {
 }
 
 .breadcrumb {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .listing-detail {
@@ -452,13 +452,19 @@ tbody tr:nth-child(odd) {
   gap: 1rem;
   justify-content: space-between;
   flex-wrap: wrap;
+  padding: 0.75rem 1.5rem 0.5rem;
+}
+
+.listing-detail__header h1 {
+  margin: 0;
 }
 
 .listing-detail__meta {
   display: flex;
   gap: 1.5rem;
   flex-wrap: wrap;
-  margin: 0.75rem 0;
+  margin: 0;
+  padding: 0 1.5rem;
 }
 
 .meta-item {
@@ -483,11 +489,13 @@ tbody tr:nth-child(odd) {
   grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
   gap: 2rem;
   align-items: start;
+  padding: 0 1.5rem 1.5rem;
 }
 
 .lead {
   font-size: 1.1rem;
   color: #1e293b;
+  margin: 0.5rem 0 0;
 }
 
 .card {
