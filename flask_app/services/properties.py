@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import time
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, Dict, Iterable, List, Optional
 
 import pandas as pd
@@ -18,6 +19,7 @@ DEFAULT_DATA_TABLE = "properties_CM_pub"
 DEFAULT_DEFAULT_LOCATION_TABLE = "default_location_CM_pub"
 DEFAULT_AVAILABILITY_TABLE = "availability_CM_pub"
 DEFAULT_CACHE_TTL = 300  # 5 minutes
+DEFAULT_AVAILABILITY_EXPIRATION_PERIOD = 3  # In months
 
 
 @dataclass(slots=True)
@@ -76,6 +78,7 @@ class PropertyService:
         default_location_table: str = DEFAULT_DEFAULT_LOCATION_TABLE,
         availability_table: str = DEFAULT_AVAILABILITY_TABLE,
         cache_ttl: int = DEFAULT_CACHE_TTL,
+        availability_expiration_period: int = DEFAULT_AVAILABILITY_EXPIRATION_PERIOD,
     ) -> None:
         """Initialize the PropertyService.
 
@@ -87,6 +90,7 @@ class PropertyService:
             default_location_table: Default location table name
             availability_table: Availability records table name
             cache_ttl: Cache time-to-live in seconds
+            availability_expiration_period: Period in months after which availability becomes TBD
         """
         self.supabase_url = supabase_url
         self.supabase_key = supabase_key
@@ -101,6 +105,7 @@ class PropertyService:
         self.default_location_table = default_location_table
         self.availability_table = availability_table
         self.cache_ttl = cache_ttl
+        self.availability_expiration_period = availability_expiration_period
         self._client: Optional[Client] = None
         self._cache: Dict[str, tuple[float, Any]] = {}
 
@@ -267,6 +272,7 @@ class PropertyService:
         Status determination logic:
         - If no availability records exist → status_code = 2 (TBD)
         - If availability records exist → use the most recent one (by status_dte)
+        - If the most recent record is older than expiration period → status_code = 2 (TBD)
         - avail_flag maps directly to status_code: 0 = Full, 1 = Free rooms
         """
         # Sort availability records by status_dte (most recent first)
@@ -280,8 +286,16 @@ class PropertyService:
         if sorted_records:
             # Use the most recent record
             most_recent = sorted_records[0]
-            status_code = most_recent.avail_flag
-            status_details = most_recent.description
+
+            # Check if the availability has expired
+            if self._is_availability_expired(most_recent.status_dte):
+                # Availability is too old, mark as TBD
+                status_code = 2
+                status_details = None
+            else:
+                # Use the availability status from the record
+                status_code = most_recent.avail_flag
+                status_details = most_recent.description
         else:
             # No availability records = TBD status
             status_code = 2
@@ -322,6 +336,34 @@ class PropertyService:
         base_slug = slugify(base_title)
         return base_slug
 
+    def _is_availability_expired(self, status_dte: str) -> bool:
+        """Check if an availability status has expired.
+
+        Args:
+            status_dte: The status date as a string (e.g., "2025-09-17")
+
+        Returns:
+            True if the status is older than the expiration period, False otherwise
+        """
+        try:
+            # Parse the status date
+            status_date = datetime.strptime(status_dte, "%Y-%m-%d").date()
+
+            # Get current date
+            current_date = datetime.now().date()
+
+            # Calculate the difference in days
+            days_diff = (current_date - status_date).days
+
+            # Convert expiration period from months to approximate days
+            # Using 30.44 days per month as an average (365.25 / 12)
+            expiration_days = self.availability_expiration_period * 30.44
+
+            # Return True if expired
+            return days_diff > expiration_days
+        except (ValueError, TypeError):
+            # If we can't parse the date, consider it expired for safety
+            return True
 
     @staticmethod
     def _safe_int(value: Any) -> Optional[int]:

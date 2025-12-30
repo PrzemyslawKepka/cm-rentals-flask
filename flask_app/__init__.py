@@ -46,6 +46,7 @@ def create_app(config_name: str = None) -> Flask:
         default_location_table=app.config.get("SUPABASE_DEFAULT_LOCATION_TABLE"),
         availability_table=app.config.get("SUPABASE_AVAILABILITY_TABLE"),
         cache_ttl=app.config.get("PROPERTY_SERVICE_CACHE_TTL"),
+        availability_expiration_period=app.config.get("AVAILABILITY_EXPIRATION_PERIOD"),
     )
 
     # Store service in app extensions (proper Flask pattern)

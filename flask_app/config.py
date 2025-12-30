@@ -34,6 +34,11 @@ class Config:
         os.environ.get("PROPERTY_SERVICE_CACHE_TTL", "300")
     )
 
+    # Availability settings
+    AVAILABILITY_EXPIRATION_PERIOD: int = int(
+        os.environ.get("AVAILABILITY_EXPIRATION_PERIOD", "3")
+    )  # In months - if the most recent availability is older than this, status becomes TBD
+
     # Static assets
     APP_LOGO_EXISTS: bool = True  # Set to True when logo is added
 
