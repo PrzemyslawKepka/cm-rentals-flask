@@ -21,35 +21,35 @@
       {% endif %}
     </div>
 
-    <div class="listing-detail__meta">
-      {% if listing.price is not none %}
-        <div class="meta-item">
-          <span class="meta-label">Monthly price</span>
-          <span class="meta-value">{{ "{:,}".format(listing.price) }} THB</span>
-        </div>
-      {% endif %}
-      {% if listing.contract_length %}
-        <div class="meta-item">
-          <span class="meta-label">Contract length</span>
-          <span class="meta-value">{{ listing.contract_length }} months</span>
-        </div>
-      {% endif %}
-      {% if listing.has_a_desk is not none %}
-        <div class="meta-item">
-          <span class="meta-label">Workspace</span>
-          <span class="meta-value">{{ "Has a desk" if listing.has_a_desk else "No desk available" }}</span>
-        </div>
-      {% endif %}
-      {% if listing.date_added %}
-        <div class="meta-item">
-          <span class="meta-label">Added on</span>
-          <span class="meta-value">{{ listing.date_added }}</span>
-        </div>
-      {% endif %}
-    </div>
-
     <div class="listing-detail__layout">
       <div class="listing-detail__content">
+        <div class="listing-detail__meta">
+          {% if listing.price is not none %}
+            <div class="meta-item">
+              <span class="meta-label">Monthly price</span>
+              <span class="meta-value">{{ "{:,}".format(listing.price) }} THB</span>
+            </div>
+          {% endif %}
+          {% if listing.contract_length %}
+            <div class="meta-item">
+              <span class="meta-label">Contract length</span>
+              <span class="meta-value">{{ listing.contract_length }} months</span>
+            </div>
+          {% endif %}
+          {% if listing.has_a_desk is not none %}
+            <div class="meta-item">
+              <span class="meta-label">Workspace</span>
+              <span class="meta-value">{{ "Has a desk" if listing.has_a_desk else "No desk available" }}</span>
+            </div>
+          {% endif %}
+          {% if listing.date_added %}
+            <div class="meta-item">
+              <span class="meta-label">Added on</span>
+              <span class="meta-value">{{ listing.date_added }}</span>
+            </div>
+          {% endif %}
+        </div>
+
         {% if listing.description %}
           <p class="listing-description">{{ listing.description }}</p>
         {% endif %}
