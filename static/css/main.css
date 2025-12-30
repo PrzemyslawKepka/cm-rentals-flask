@@ -468,7 +468,7 @@ tbody tr:nth-child(odd) {
 }
 
 .meta-label {
-  font-size: 0.75rem;
+  font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #94a3b8;
