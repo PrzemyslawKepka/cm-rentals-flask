@@ -465,6 +465,9 @@ tbody tr:nth-child(odd) {
   flex-wrap: wrap;
   margin: 0;
   padding: 0 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 20px;
+  padding: 1rem;
 }
 
 .meta-item {
