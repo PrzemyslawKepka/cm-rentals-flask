@@ -36,7 +36,7 @@ class Config:
 
     # Availability settings
     AVAILABILITY_EXPIRATION_PERIOD: int = int(
-        os.environ.get("AVAILABILITY_EXPIRATION_PERIOD", "3")
+        os.environ.get("AVAILABILITY_EXPIRATION_PERIOD", "6")
     )  # In months - if the most recent availability is older than this, status becomes TBD
 
     # Static assets

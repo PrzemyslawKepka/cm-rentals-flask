@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 import time
 from dataclasses import dataclass
 from datetime import datetime
@@ -10,8 +9,7 @@ import pandas as pd
 from slugify import slugify
 from supabase import Client, create_client
 
-from flask_app.constants import STATUS_LABELS, STATUS_COLORS
-
+from flask_app.constants import STATUS_COLORS, STATUS_LABELS
 
 # Default configuration values (can be overridden via constructor)
 DEFAULT_SCHEMA = "public"
@@ -19,7 +17,7 @@ DEFAULT_DATA_TABLE = "properties_CM_pub"
 DEFAULT_DEFAULT_LOCATION_TABLE = "default_location_CM_pub"
 DEFAULT_AVAILABILITY_TABLE = "availability_CM_pub"
 DEFAULT_CACHE_TTL = 300  # 5 minutes
-DEFAULT_AVAILABILITY_EXPIRATION_PERIOD = 3  # In months
+DEFAULT_AVAILABILITY_EXPIRATION_PERIOD = 6  # In months
 
 
 @dataclass(slots=True)
@@ -33,6 +31,7 @@ class DefaultLocation:
 @dataclass(slots=True)
 class AvailabilityRecord:
     """Represents a single availability status record for a property."""
+
     avail_id: int
     listing_id: int
     avail_flag: int  # 0 = Full, 1 = Free rooms
@@ -59,7 +58,9 @@ class Property:
     has_a_desk: bool | None
     date_added: str | None
     slug: str
-    availability_records: List[AvailabilityRecord]  # All availability records for this property
+    availability_records: List[
+        AvailabilityRecord
+    ]  # All availability records for this property
 
 
 class PropertyService:
@@ -249,9 +250,17 @@ class PropertyService:
         statuses_set = {status.lower() for status in statuses or []}
 
         for prop in properties:
-            if min_price is not None and prop.price is not None and prop.price < min_price:
+            if (
+                min_price is not None
+                and prop.price is not None
+                and prop.price < min_price
+            ):
                 continue
-            if max_price is not None and prop.price is not None and prop.price > max_price:
+            if (
+                max_price is not None
+                and prop.price is not None
+                and prop.price > max_price
+            ):
                 continue
             if statuses_set:
                 label = (prop.status_label or "").lower()
@@ -277,9 +286,7 @@ class PropertyService:
         """
         # Sort availability records by status_dte (most recent first)
         sorted_records = sorted(
-            availability_records,
-            key=lambda r: r.status_dte,
-            reverse=True
+            availability_records, key=lambda r: r.status_dte, reverse=True
         )
 
         # Determine status from availability records
@@ -407,4 +414,3 @@ class PropertyService:
                 if label.lower() in lowered:
                     return code
         return None
-
