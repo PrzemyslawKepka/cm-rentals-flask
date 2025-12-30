@@ -60,15 +60,15 @@
             <div class="availability-history">
               {% for record in listing.availability_records %}
                 <div class="availability-record">
-                  <div class="availability-record__header">
-                    <span class="status-pill status-pill--{{ 'free-rooms' if record.avail_flag == 1 else 'full' }}">
-                      {{ 'Free rooms' if record.avail_flag == 1 else 'Full' }}
-                    </span>
-                    <span class="availability-record__date">{{ record.status_dte }}</span>
-                  </div>
                   {% if record.description %}
                     <p class="availability-record__description">{{ record.description }}</p>
                   {% endif %}
+                  <div class="availability-record__footer">
+                    <span class="availability-record__date">{{ record.status_dte }}</span>
+                    <span class="status-pill status-pill--{{ 'free-rooms' if record.avail_flag == 1 else 'full' }}">
+                      {{ 'Free rooms' if record.avail_flag == 1 else 'Full' }}
+                    </span>
+                  </div>
                 </div>
               {% endfor %}
             </div>
