@@ -1,22 +1,23 @@
 from __future__ import annotations
 
-import os
 import time
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, Dict, Iterable, List, Optional
 
 import pandas as pd
 from slugify import slugify
 from supabase import Client, create_client
 
-from flask_app.constants import STATUS_LABELS, STATUS_COLORS
-
+from flask_app.constants import STATUS_COLORS, STATUS_LABELS
 
 # Default configuration values (can be overridden via constructor)
 DEFAULT_SCHEMA = "public"
 DEFAULT_DATA_TABLE = "properties_CM_pub"
 DEFAULT_DEFAULT_LOCATION_TABLE = "default_location_CM_pub"
+DEFAULT_AVAILABILITY_TABLE = "availability_CM_pub"
 DEFAULT_CACHE_TTL = 300  # 5 minutes
+DEFAULT_AVAILABILITY_EXPIRATION_PERIOD = 6  # In months
 
 
 @dataclass(slots=True)
@@ -25,6 +26,18 @@ class DefaultLocation:
     longitude: float
     title: str = "Default location"
     description: str | None = None
+
+
+@dataclass(slots=True)
+class AvailabilityRecord:
+    """Represents a single availability status record for a property."""
+
+    avail_id: int
+    listing_id: int
+    avail_flag: int  # 0 = Full, 1 = Free rooms
+    description: str | None
+    created_at: str
+    status_dte: str  # Date when this status became effective
 
 
 @dataclass(slots=True)
@@ -41,11 +54,13 @@ class Property:
     status_label: str | None
     status_details: str | None
     image_url: str | None
-    gallery_images: tuple[str, ...]
     contract_length: int | None
     has_a_desk: bool | None
     date_added: str | None
     slug: str
+    availability_records: List[
+        AvailabilityRecord
+    ]  # All availability records for this property
 
 
 class PropertyService:
@@ -62,7 +77,9 @@ class PropertyService:
         schema: str = DEFAULT_SCHEMA,
         data_table: str = DEFAULT_DATA_TABLE,
         default_location_table: str = DEFAULT_DEFAULT_LOCATION_TABLE,
+        availability_table: str = DEFAULT_AVAILABILITY_TABLE,
         cache_ttl: int = DEFAULT_CACHE_TTL,
+        availability_expiration_period: int = DEFAULT_AVAILABILITY_EXPIRATION_PERIOD,
     ) -> None:
         """Initialize the PropertyService.
 
@@ -72,7 +89,9 @@ class PropertyService:
             schema: Database schema name
             data_table: Properties table name
             default_location_table: Default location table name
+            availability_table: Availability records table name
             cache_ttl: Cache time-to-live in seconds
+            availability_expiration_period: Period in months after which availability becomes TBD
         """
         self.supabase_url = supabase_url
         self.supabase_key = supabase_key
@@ -85,7 +104,9 @@ class PropertyService:
         self.schema = schema
         self.data_table = data_table
         self.default_location_table = default_location_table
+        self.availability_table = availability_table
         self.cache_ttl = cache_ttl
+        self.availability_expiration_period = availability_expiration_period
         self._client: Optional[Client] = None
         self._cache: Dict[str, tuple[float, Any]] = {}
 
@@ -117,12 +138,58 @@ class PropertyService:
             if cached is not None:
                 return cached
 
+        # Load properties
         response = self.client.table(self.data_table).select("*").execute()
         records = response.data or []
-        properties = [self._build_property(row) for row in records]
+
+        # Load all availability records
+        availability_records = self._load_availability_records()
+
+        # Group availability records by listing_id
+        availability_by_listing: Dict[int, List[AvailabilityRecord]] = {}
+        for record in availability_records:
+            listing_id = record.listing_id
+            if listing_id not in availability_by_listing:
+                availability_by_listing[listing_id] = []
+            availability_by_listing[listing_id].append(record)
+
+        # Build properties with their availability records
+        properties = [
+            self._build_property(row, availability_by_listing.get(row.get("id"), []))
+            for row in records
+        ]
         properties.sort(key=lambda prop: prop.title.lower())
         self._set_cached(cache_key, properties)
         return properties
+
+    def _load_availability_records(self) -> List[AvailabilityRecord]:
+        """Load all availability records from the database."""
+        cache_key = "availability_records"
+        cached = self._get_cached(cache_key)
+        if cached is not None:
+            return cached
+
+        response = self.client.table(self.availability_table).select("*").execute()
+        records = response.data or []
+
+        availability_records = []
+        for row in records:
+            try:
+                record = AvailabilityRecord(
+                    avail_id=row.get("avail_id"),
+                    listing_id=row.get("listing_id"),
+                    avail_flag=int(row.get("avail_flag", 0)),
+                    description=row.get("description"),
+                    created_at=row.get("created_at", ""),
+                    status_dte=row.get("status_dte", ""),
+                )
+                availability_records.append(record)
+            except (TypeError, ValueError):
+                # Skip invalid records
+                continue
+
+        self._set_cached(cache_key, availability_records)
+        return availability_records
 
     def get_property_by_slug(self, slug: str) -> Property | None:
         """Get a property by slug.
@@ -183,9 +250,17 @@ class PropertyService:
         statuses_set = {status.lower() for status in statuses or []}
 
         for prop in properties:
-            if min_price is not None and prop.price is not None and prop.price < min_price:
+            if (
+                min_price is not None
+                and prop.price is not None
+                and prop.price < min_price
+            ):
                 continue
-            if max_price is not None and prop.price is not None and prop.price > max_price:
+            if (
+                max_price is not None
+                and prop.price is not None
+                and prop.price > max_price
+            ):
                 continue
             if statuses_set:
                 label = (prop.status_label or "").lower()
@@ -198,11 +273,43 @@ class PropertyService:
     def status_color(status_code: int | None) -> str:
         return STATUS_COLORS.get(status_code, "blue")
 
-    def _build_property(self, row: Dict[str, Any]) -> Property:
-        status_code = self._coerce_status_code(row)
+    def _build_property(
+        self, row: Dict[str, Any], availability_records: List[AvailabilityRecord]
+    ) -> Property:
+        """Build a Property object from a database row and its availability records.
+
+        Status determination logic:
+        - If no availability records exist → status_code = 2 (TBD)
+        - If availability records exist → use the most recent one (by status_dte)
+        - If the most recent record is older than expiration period → status_code = 2 (TBD)
+        - avail_flag maps directly to status_code: 0 = Full, 1 = Free rooms
+        """
+        # Sort availability records by status_dte (most recent first)
+        sorted_records = sorted(
+            availability_records, key=lambda r: r.status_dte, reverse=True
+        )
+
+        # Determine status from availability records
+        if sorted_records:
+            # Use the most recent record
+            most_recent = sorted_records[0]
+
+            # Check if the availability has expired
+            if self._is_availability_expired(most_recent.status_dte):
+                # Availability is too old, mark as TBD
+                status_code = 2
+                status_details = None
+            else:
+                # Use the availability status from the record
+                status_code = most_recent.avail_flag
+                status_details = most_recent.description
+        else:
+            # No availability records = TBD status
+            status_code = 2
+            status_details = None
+
         status_label = STATUS_LABELS.get(status_code)
 
-        gallery_images = self._extract_gallery(row)
         slug = self._build_slug(row)
         date_added = None
         if row.get("date_added"):
@@ -222,56 +329,48 @@ class PropertyService:
             description=row.get("description"),
             status_code=status_code,
             status_label=status_label,
-            status_details=row.get("mid_Sep_status"),
+            status_details=status_details,
             image_url=row.get("image_url"),
-            gallery_images=tuple(gallery_images),
             contract_length=self._safe_int(row.get("contract_length")),
             has_a_desk=self._safe_bool(row.get("has_a_desk")),
             date_added=date_added,
             slug=slug,
+            availability_records=sorted_records,  # Store all records sorted by date
         )
 
     def _build_slug(self, row: Dict[str, Any]) -> str:
         base_title = row.get("slug") or row.get("title") or "listing"
         base_slug = slugify(base_title)
-        identifier = row.get("slug_id") or row.get("id")
-        if identifier is None:
-            identifier = str(abs(hash(base_slug)) % 1_000_000)
-        return f"{base_slug}-{identifier}"
+        return base_slug
 
-    @staticmethod
-    def _extract_gallery(row: Dict[str, Any]) -> List[str]:
-        gallery_candidates = [
-            row.get("image_gallery"),
-            row.get("gallery_images"),
-            row.get("additional_images"),
-            row.get("images"),
-        ]
-        images: List[str] = []
-        for candidate in gallery_candidates:
-            if not candidate:
-                continue
-            if isinstance(candidate, list):
-                images.extend([str(item) for item in candidate if item])
-            elif isinstance(candidate, str):
-                parts = [
-                    part.strip()
-                    for part in candidate.replace(";", ",").split(",")
-                    if part.strip()
-                ]
-                images.extend(parts)
-        # Remove duplicates while preserving order
-        seen = set()
-        deduped: List[str] = []
-        for img in images:
-            if img not in seen:
-                deduped.append(img)
-                seen.add(img)
-        # Ensure the primary image is first if not already
-        primary = row.get("image_url")
-        if primary and primary not in deduped:
-            deduped.insert(0, primary)
-        return deduped or ([primary] if primary else [])
+    def _is_availability_expired(self, status_dte: str) -> bool:
+        """Check if an availability status has expired.
+
+        Args:
+            status_dte: The status date as a string (e.g., "2025-09-17")
+
+        Returns:
+            True if the status is older than the expiration period, False otherwise
+        """
+        try:
+            # Parse the status date
+            status_date = datetime.strptime(status_dte, "%Y-%m-%d").date()
+
+            # Get current date
+            current_date = datetime.now().date()
+
+            # Calculate the difference in days
+            days_diff = (current_date - status_date).days
+
+            # Convert expiration period from months to approximate days
+            # Using 30.44 days per month as an average (365.25 / 12)
+            expiration_days = self.availability_expiration_period * 30.44
+
+            # Return True if expired
+            return days_diff > expiration_days
+        except (ValueError, TypeError):
+            # If we can't parse the date, consider it expired for safety
+            return True
 
     @staticmethod
     def _safe_int(value: Any) -> Optional[int]:
@@ -315,4 +414,3 @@ class PropertyService:
                 if label.lower() in lowered:
                     return code
         return None
-

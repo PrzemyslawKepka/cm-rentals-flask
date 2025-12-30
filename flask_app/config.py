@@ -20,11 +20,24 @@ class Config:
     SUPABASE_DEFAULT_LOCATION_TABLE: str = os.environ.get(
         "SUPABASE_DEFAULT_LOCATION_TABLE", "default_location_CM_pub"
     )
+    SUPABASE_AVAILABILITY_TABLE: str = os.environ.get(
+        "SUPABASE_AVAILABILITY_TABLE", "availability_CM_pub"
+    )
+
+    # Map settings
+    SHOW_DEFAULT_LOCATION_ON_MAP: bool = os.environ.get(
+        "SHOW_DEFAULT_LOCATION_ON_MAP", "false"
+    ).lower() in ("true", "1", "yes")
 
     # Cache settings
     PROPERTY_SERVICE_CACHE_TTL: int = int(
         os.environ.get("PROPERTY_SERVICE_CACHE_TTL", "300")
     )
+
+    # Availability settings
+    AVAILABILITY_EXPIRATION_PERIOD: int = int(
+        os.environ.get("AVAILABILITY_EXPIRATION_PERIOD", "6")
+    )  # In months - if the most recent availability is older than this, status becomes TBD
 
     # Static assets
     APP_LOGO_EXISTS: bool = True  # Set to True when logo is added
