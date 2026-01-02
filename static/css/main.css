@@ -605,6 +605,107 @@ tbody tr:nth-child(odd) {
   margin-bottom: 1rem;
 }
 
+/* Privacy Page */
+.privacy-container {
+  background: #fff;
+  border-radius: 18px;
+  padding: 2.5rem;
+  margin-top: 1rem;
+  box-shadow: 0 24px 32px -28px rgba(15, 23, 42, 0.45);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.privacy-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
+
+.privacy-container h2 {
+  font-size: 1.75rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #1e293b;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+.privacy-container h3 {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #334155;
+}
+
+.privacy-section {
+  margin-bottom: 1.5rem;
+}
+
+.privacy-container p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.privacy-container ul {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.privacy-container li {
+  margin-bottom: 0.5rem;
+}
+
+.privacy-container a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.privacy-container a:hover {
+  text-decoration: underline;
+}
+
+.privacy-back {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.privacy-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.privacy-back a:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  text-decoration: none;
+}
+
+.site-footer a {
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
 @media (max-width: 960px) {
   .listing-summary {
     grid-template-columns: 1fr;
@@ -632,6 +733,14 @@ tbody tr:nth-child(odd) {
   .site-header__nav {
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  .privacy-container {
+    padding: 1.5rem;
+  }
+
+  .privacy-container h1 {
+    font-size: 2rem;
   }
 }
 

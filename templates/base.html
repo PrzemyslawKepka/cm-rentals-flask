@@ -57,7 +57,7 @@
       {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
-      <p>&copy; {{ current_year | default(2025) }} CM Rentals. All rights reserved.</p>
+      <p>&copy; {{ current_year | default(2025) }} CM Rentals. All rights reserved. | <a href="{{ url_for('main.privacy') }}">Privacy Notice</a></p>
     </footer>
   </body>
 </html>
