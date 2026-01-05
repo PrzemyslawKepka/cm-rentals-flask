@@ -42,12 +42,6 @@
               <span class="meta-value">{{ "Has a desk" if listing.has_a_desk else "No desk available" }}</span>
             </div>
           {% endif %}
-          {% if listing.date_added %}
-            <div class="meta-item">
-              <span class="meta-label">Added on</span>
-              <span class="meta-value">{{ listing.date_added }}</span>
-            </div>
-          {% endif %}
         </div>
 
         {% if listing.description %}
