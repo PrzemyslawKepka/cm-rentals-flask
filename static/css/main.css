@@ -122,33 +122,19 @@ a:hover {
 }
 
 .site-footer__content {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem 2rem;
-  gap: 2rem;
+  text-align: center;
 }
 
 .site-footer__left {
-  flex: 1;
-  text-align: left;
+  text-align: center;
 }
 
 .site-footer__left p {
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.5rem 0;
   font-size: 1.4rem;
-}
-
-.site-footer__right {
-  display: flex;
-  align-items: center;
-  font-size: 1.5rem;
-}
-
-.site-footer__right a {
-  font-weight: 500;
 }
 
 .site-footer__bottom {
@@ -163,6 +149,11 @@ a:hover {
   margin: 0;
   font-size: 1.3rem;
   opacity: 0.8;
+}
+
+.site-footer__bottom a {
+  font-weight: bold;
+  opacity: 1;
 }
 
 .github-link {
@@ -763,13 +754,7 @@ tbody tr:nth-child(odd) {
 
 @media (max-width: 960px) {
   .site-footer__content {
-    flex-direction: column;
-    align-items: flex-start;
     padding: 0 1rem 2rem;
-  }
-
-  .site-footer__right {
-    margin-top: 1rem;
   }
 
   .listing-summary {
