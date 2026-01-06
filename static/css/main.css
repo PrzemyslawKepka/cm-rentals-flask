@@ -116,10 +116,65 @@ a:hover {
 }
 
 .site-footer {
-  text-align: center;
   font-size: 1.5rem;
   color: #64748b;
   padding: 2rem 1rem;
+}
+
+.site-footer__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 2rem;
+  gap: 2rem;
+}
+
+.site-footer__left {
+  flex: 1;
+  text-align: left;
+}
+
+.site-footer__left p {
+  margin: 0 0 1rem 0;
+  font-size: 1.4rem;
+}
+
+.site-footer__right {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+}
+
+.site-footer__right a {
+  font-weight: 500;
+}
+
+.site-footer__bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid #e2e8f0;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.site-footer__bottom p {
+  margin: 0;
+  font-size: 1.3rem;
+  opacity: 0.8;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.github-link:hover {
+  transform: scale(1.1);
+  text-decoration: none;
 }
 
 .hero {
@@ -707,6 +762,16 @@ tbody tr:nth-child(odd) {
 }
 
 @media (max-width: 960px) {
+  .site-footer__content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 1rem 2rem;
+  }
+
+  .site-footer__right {
+    margin-top: 1rem;
+  }
+
   .listing-summary {
     grid-template-columns: 1fr;
   }
