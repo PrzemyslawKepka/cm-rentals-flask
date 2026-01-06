@@ -35,3 +35,10 @@ Thumbs.db
 
 # Project specific
 SEO_*
+
+# Docker
+docker-compose.override.yml
+
+# nginx
+nginx/
+*.conf*
