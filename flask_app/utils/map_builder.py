@@ -47,7 +47,9 @@ def build_map_html(
         center_lat, center_lon = DEFAULT_LATITUDE, DEFAULT_LONGITUDE
 
     fmap = folium.Map(
-        location=[center_lat, center_lon], zoom_start=DEFAULT_MAP_ZOOM, control_scale=True
+        location=[center_lat, center_lon],
+        zoom_start=DEFAULT_MAP_ZOOM,
+        control_scale=True,
     )
 
     if default_location:
@@ -181,7 +183,7 @@ def _build_popup_html(prop: Property, detail_url: Optional[str]) -> str:
         description_line = f"<em>{prop.description}</em><br>"
 
     links = [
-        f'<a href="{prop.listing_url}" target="_blank">Listing</a>'
+        f'<a href="{prop.listing_url}" target="_blank">Website</a>'
         if prop.listing_url
         else "",
         f'<a href="{prop.google_maps_url}" target="_blank">Google Maps</a>'

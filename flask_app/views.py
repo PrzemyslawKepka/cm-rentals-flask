@@ -113,6 +113,11 @@ def listing_detail(slug: str):
     )
 
 
+@bp.route("/privacy")
+def privacy():
+    return render_template("privacy.html")
+
+
 def _get_price_range(properties: Iterable[Property]) -> Tuple[int, int]:
     prices: List[int] = [prop.price for prop in properties if isinstance(prop.price, int)]
     if not prices:

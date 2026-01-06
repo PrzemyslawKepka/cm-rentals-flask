@@ -37,9 +37,9 @@
         <div class="site-header__left">
           <a href="{{ url_for('main.index') }}" class="site-header__brand">
             {% if config.get('APP_LOGO_EXISTS', False) %}
-            <img src="{{ url_for('static', filename='images/app_logo.png') }}" alt="Chiang Mai Rentals logo">
+            <img src="{{ url_for('static', filename='images/app_logo.png') }}" alt="cm-rentals logo">
             {% endif %}
-            <span>Chiang Mai Rentals</span>
+            <span>cm-rentals</span>
           </a>
           <nav class="site-header__nav">
             <a href="#overview">Overview</a>
@@ -57,7 +57,7 @@
       {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
-      <p>&copy; {{ current_year | default(2025) }} CM Rentals. All rights reserved.</p>
+      <p>&copy; {{ current_year | default(2025) }} CM Rentals. All rights reserved. | <a href="{{ url_for('main.privacy') }}">Privacy Notice</a></p>
     </footer>
   </body>
 </html>

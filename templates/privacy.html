@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Notice - Chiang Mai Rentals{% endblock %}
+
+{% block content %}
+<div class="privacy-container">
+  <h1>Privacy Notice</h1>
+  <p><em>Last updated: January 2026</em></p>
+
+  <section class="privacy-section">
+    <h2>Overview</h2>
+    <p>
+      CM Rentals is a non-commercial project that provides information about rental properties in Chiang Mai, Thailand.
+      We are committed to being transparent about how we handle data.
+    </p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Data We Collect</h2>
+    <h3>We Don't Collect Your Personal Data</h3>
+    <p>
+      CM Rentals does not directly collect, store, or process any personal information from visitors.
+      We don't use cookies, tracking scripts, or analytics on our end.
+    </p>
+
+    <h3>Third-Party Services (Cloudflare)</h3>
+    <p>
+      This website is hosted behind Cloudflare for security and performance. Cloudflare may collect:
+    </p>
+    <ul>
+      <li>IP addresses</li>
+      <li>Browser type and version</li>
+      <li>Request timestamps</li>
+      <li>Requested pages</li>
+      <li>Geographic location (country)</li>
+    </ul>
+    <p>
+      Cloudflare uses this data for DDoS protection, traffic routing, and basic analytics.
+      Cloudflare may set cookies for security purposes.
+    </p>
+    <p>
+      Learn more: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>
+    </p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Property Listing Data</h2>
+    <p>
+      The rental property information displayed on this site is gathered from publicly available sources including:
+    </p>
+    <ul>
+      <li>Facebook</li>
+      <li>Google Maps</li>
+      <li>Direct hotel websites</li>
+      <li>Other public listings</li>
+    </ul>
+    <p>
+      This data is stored in our internal database solely for the purpose of displaying listings on this website.
+    </p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Your Rights</h2>
+    <p>
+      Since we don't collect personal data, there's no personal information to access, modify, or delete.
+      For data collected by Cloudflare, please refer to their privacy policy and contact them directly.
+    </p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Changes to This Notice</h2>
+    <p>
+      We may update this privacy notice from time to time. Any changes will be posted on this page with an updated date.
+    </p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Contact</h2>
+    <p>
+      If you have questions about this privacy notice, please contact us through the contact information provided on the main page.
+    </p>
+  </section>
+
+  <div class="privacy-back">
+    <a href="{{ url_for('main.index') }}">&larr; Back to Home</a>
+  </div>
+</div>
+{% endblock %}
