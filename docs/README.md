@@ -1,0 +1,1 @@
+This directory contains AI-generated guides, aimed at helping understand how Flask works, or what are the core differences between Streamlit and Flask, based on this particular project.

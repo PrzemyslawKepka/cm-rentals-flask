@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  flask:
+    build: .
+    container_name: cm_rentals_flask
+    restart: always
+    ports:
+      - "127.0.0.1:8500:8500"
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge
