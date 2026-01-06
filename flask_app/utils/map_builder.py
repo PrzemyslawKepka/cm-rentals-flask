@@ -122,6 +122,20 @@ def build_map_html(
             position: relative !important;
             display: block !important;
         }}
+
+        /* Mobile responsive: reduce map height */
+        @media (max-width: 960px) {{
+            .map-embed {{
+                height: 400px !important;
+                max-height: 400px !important;
+            }}
+            .map-embed .folium-map {{
+                max-height: 400px !important;
+            }}
+            .map-embed .leaflet-container {{
+                max-height: 400px !important;
+            }}
+        }}
     </style>
     """
     head_content += containment_css
