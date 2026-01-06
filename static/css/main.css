@@ -792,5 +792,51 @@ tbody tr:nth-child(odd) {
   .privacy-container h1 {
     font-size: 2rem;
   }
+
+  /* Reduce map height for mobile */
+  .map-embed {
+    height: 400px;
+    max-height: 400px;
+  }
+
+  .map-embed > div {
+    max-height: 400px !important;
+  }
+
+  /* Make table horizontally scrollable on mobile */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 800px;
+  }
+
+  /* Fix Leaflet popup sizing for mobile */
+  .leaflet-popup-content-wrapper {
+    max-width: 250px !important;
+  }
+
+  .leaflet-popup-content {
+    margin: 10px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  .leaflet-popup-content img {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 150px !important;
+  }
+
+  /* Reduce header padding on mobile */
+  .site-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .site-main {
+    padding: 1rem 1rem 3rem;
+  }
 }
 
