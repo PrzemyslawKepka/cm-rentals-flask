@@ -1,102 +1,200 @@
-### Overview
+# CM-Rentals (Flask Version)
 
-This is a mature version of the property rental finder app, now focused on long-term rentals in Chiang Mai, Thailand. The app is publicly available at [cm-rentals.com](https://cm-rentals.com) and provides a curated collection of monthly rental listings with interactive map visualization and advanced filtering capabilities.
+A Flask web application helping expats, travellers and digital nomads find monthly rentals in Chiang Mai, Thailand.
 
-The original version was built with Streamlit as a personal tool to simplify apartment hunting. This Flask-based iteration expands on that foundation with production-ready features, availability tracking, detailed listing pages, and optimized performance for public use.
+**Part of a migration journey:** This is the production Flask version with SEO optimization. See the evolution story below for how this project developed from a personal tool to a public service, non-commercial product.
 
-Core features:
+## About
+
+CM-Rentals began as a personal solution to a frustrating problem: finding monthly rentals across fragmented platforms (Facebook groups, Google Maps), and visually presenting the properties we might be interested in on a map. This Flask-based version represents the production-ready iteration, optimized for SEO, public access, and better user experience.
+
+**Live Site:** [https://cm-rentals.com](https://cm-rentals.com)
+
+### Features
+
 - Browse curated rental listings on an interactive map
 - Filter properties by price range and availability status
 - View detailed listing pages with photos, descriptions, and contact information
-- Track property availability over time with automated status updates
+- Track property availability over time with status updates
 - Mobile-responsive design for on-the-go apartment hunting
+- SEO-optimized for organic discovery
 
-The map-based interface makes it easy to navigate through all available listings based on location, helping users find their ideal place in Chiang Mai more efficiently.
+## Project Evolution
 
-### Tech stack
+This project evolved through multiple iterations:
 
-- Flask for web framework and routing
-- Supabase (PostgreSQL + API) for persistence
-- Folium for interactive map rendering
-- Pandas for data processing
-- Gunicorn for production deployment
-- Python 3.11
+1. **[property-map](https://github.com/PrzemyslawKepka/property-map)** - General-purpose property mapping tool with form input, can be applied to any city (weekend MVP)
+2. **[cm-rentals-streamlit](https://github.com/PrzemyslawKepka/cm-rentals-streamlit)** - Specialized Streamlit version, focused on one city (rapid prototyping)
+3. **[cm-rentals-flask](https://github.com/PrzemyslawKepka/cm-rentals-flask)** - Flask migration for SEO optimization (this repository - production version)
 
-### Installation
+### Why Flask?
 
-Below are the steps to run the app locally on any computer:
+**Migration from Streamlit to Flask:**
+- ✅ Full SEO control (meta tags, sitemaps, proper HTML)
+- ✅ Custom UI/UX design beyond Streamlit's constraints
+- ✅ Better performance for public-facing sites
+- ✅ More control over deployment and infrastructure
 
-Prerequisites:
-- Python 3.11 installed
-- A Supabase instance (with tables and schema described in the Data storage section)
+**When Streamlit was perfect:**
+- ✅ Rapid MVP development (built in days)
+- ✅ Perfect for internal tools and data apps
+- ✅ Easy deployment for technical users
 
-1) Install dependencies
+Both versions use the same Supabase database, just different frontends.
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
+## Tech Stack
 
-2) Configure environment
+- **Backend:** Flask + Supabase (PostgreSQL)
+- **Frontend:** Jinja2 templates + Folium for maps
+- **Hosting:** mikr.us VPS with Nginx reverse proxy
+- **Domain:** Cloudflare DNS + SSL
+- **Python:** 3.11
 
-Create a `.env` file in the project root with your Supabase credentials and configuration:
+## Setup & Installation
 
-```env
-SUPABASE_URL=your_supabase_url
-SUPABASE_KEY=your_supabase_key
-SUPABASE_SCHEMA=public
-SUPABASE_PROPERTIES_TABLE=properties_CM_pub
-SUPABASE_DEFAULT_LOCATION_TABLE=default_location_CM_pub
-SUPABASE_AVAILABILITY_TABLE=availability_CM_pub
-SECRET_KEY=your-secret-key-for-flask
-SHOW_DEFAULT_LOCATION_ON_MAP=false
-PROPERTY_SERVICE_CACHE_TTL=300
-AVAILABILITY_EXPIRATION_PERIOD=6
-```
+### Prerequisites
 
-3) Run the app
+- Python 3.11+
+- A Supabase instance with the required tables (see Data Storage section)
 
-Development mode:
-```bash
-flask --app flask_app run
-```
+### Installation Steps
 
-Production mode with Gunicorn:
-```bash
-gunicorn -w 4 -b 0.0.0.0:8000 wsgi:app
-```
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/PrzemyslawKepka/cm-rentals-flask
+   cd cm-rentals-flask
+   ```
 
-### Data storage
+2. **Create virtual environment**
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
 
-The app uses Supabase for persistence and relies on three tables:
-  - `properties table`: Stores all property listings with details like title, price, location coordinates, URLs, and metadata (contract length, desk availability, etc.). All rows in this table are shown on the map.
-  - `availability table`: Tracks the availability status of each property over time. Each record includes a status flag (Full/Free rooms), effective date, and optional description. The app automatically determines current status based on the most recent record.
-  - `default location table`: Stores a single "home" or reference location used as the map's starting point. It is rendered with a different icon (currently a heart). This table is optional and managed manually in Supabase.
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Configure the schema and exact table names in your `.env` file or use the defaults specified in [flask_app/config.py](flask_app/config.py).
+4. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your Supabase credentials and configuration
+   ```
 
-### App usage
+5. **Run the application**
 
-#### Pages
+   Development mode:
+   ```bash
+   flask --app flask_app run
+   ```
 
-- Home page (`/`): Browse all listings on an interactive Folium map with price and status filters. Click any marker to see a popup with basic details and a link to the full listing page.
-- Listing detail page (`/listing/<slug>`): View comprehensive information about a specific property, including description, photos, pricing, availability history, and a focused map showing just that location.
+   Production mode with Gunicorn:
+   ```bash
+   gunicorn -w 4 -b 0.0.0.0:8000 wsgi:app
+   ```
 
-#### Browsing listings
+### Environment Variables
+
+See [.env.example](.env.example) for required environment variables.
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| SUPABASE_URL | Your Supabase project URL | Yes |
+| SUPABASE_KEY | Supabase anonymous key | Yes |
+| SUPABASE_SCHEMA | Database schema (default: public) | Yes |
+| SUPABASE_PROPERTIES_TABLE | Table name for properties | Yes |
+| SUPABASE_AVAILABILITY_TABLE | Table name for availability tracking | Yes |
+| SUPABASE_DEFAULT_LOCATION_TABLE | Table name for default map location | Yes |
+| SECRET_KEY | Flask secret key for sessions | Yes |
+| SHOW_DEFAULT_LOCATION_ON_MAP | Show default location marker | No |
+| PROPERTY_SERVICE_CACHE_TTL | Cache TTL in seconds (default: 300) | No |
+| AVAILABILITY_EXPIRATION_PERIOD | Months before availability expires (default: 6) | No |
+
+## Data Storage
+
+The app uses Supabase for persistence with three main tables:
+
+- **properties table**: Stores all property listings with details like title, price, location coordinates, URLs, and metadata (contract length, desk availability, etc.)
+- **availability table**: Tracks the availability status of each property over time with status flag (Full/Free rooms), effective date, and optional description
+- **default location table**: Stores a single "home" or reference location used as the map's starting point (optional, rendered with a different icon, not used in this version)
+
+Configure the schema and table names in your `.env` file or use the defaults specified in [flask_app/config.py](flask_app/config.py).
+
+## Usage
+
+### Pages
+
+- **Home page (`/`)**: Browse all listings on an interactive Folium map with price and status filters. Click any marker to see a popup with basic details and a link to the full listing page.
+- **Listing detail page (`/listing/<slug>`)**: View comprehensive information about a specific property, including description, photos, pricing, availability history, and a focused map.
+
+### Browsing Listings
 
 - Use the price range sliders to filter properties within your budget (in Thai Baht)
-- Select availability status checkboxes to show only properties matching your needs (e.g., "Free rooms", "Full", "TBD")
+- Select availability status checkboxes to show only properties matching your needs
 - Click on map markers to see property previews with links to detailed pages
 - Navigate to individual listing pages to view photos, full descriptions, and availability timelines
 
-#### Data management
+### Data Management
 
-This public version does not include property submission features. Listings are managed directly in the Supabase database by administrators.
+This public version does not include property submission features. Listings are managed directly in the Supabase database by the admin.
 
-#### Availability tracking
+### Availability Tracking
 
 The app automatically calculates property status based on availability records:
 - Properties with recent availability updates (within 6 months by default) show their current status
 - Properties with outdated availability information automatically display "TBD" status
 - Each listing detail page shows the full availability history timeline
+
+## Architecture
+
+The application follows a clean architecture with:
+- Route handlers in `flask_app/routes/`
+- Business logic in `flask_app/services/`
+- Configuration in `flask_app/config.py`
+- Templates in `templates/`
+- Static assets in `static/`
+
+## Deployment
+
+Currently deployed at [https://cm-rentals.com](https://cm-rentals.com)
+
+The production setup uses:
+- mikr.us VPS (IPv6-only)
+- Nginx as reverse proxy
+- Cloudflare for IPv4 access and SSL
+- Gunicorn as WSGI server
+
+## Contributing
+
+The project was created to solve a one-time need, and the public website is basically collateral,
+a side effect from that. Therefore my engagement on the project might be more moderate in the future,
+maybe only with some occasional availability updates.
+But suggestions and bug reports are more than welcome via GitHub Issues, and I'am also open to
+contact through dedicated e-mail, contact@cm-rentals.com, including requests for adding new properties
+and updating the availability.
+
+### Bug Reports
+
+Please open a GitHub Issue with:
+- Description of the bug
+- Steps to reproduce
+- Expected vs actual behavior
+
+### Pull Requests
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a PR with clear description
+
+## License
+
+MIT License - See [LICENSE](LICENSE) file for details.
+
+## Author
+
+Built by [Przemysław Kępka](https://pk-data-solutions.com)
+
+- GitHub: [@PrzemyslawKepka](https://github.com/PrzemyslawKepka)
+- Portfolio: [pk-data-solutions.com](https://pk-data-solutions.com)
