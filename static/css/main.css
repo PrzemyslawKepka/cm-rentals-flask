@@ -986,3 +986,71 @@ tbody tr:nth-child(odd) {
   }
 }
 
+/* Large screens: scale up map tooltips and popups */
+@media (min-width: 1400px) {
+  /* Increase tooltip font size */
+  .leaflet-tooltip {
+    font-size: 15px !important;
+    padding: 6px 10px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Increase popup content size */
+  .leaflet-popup-content-wrapper {
+    max-width: 420px !important;
+  }
+
+  .leaflet-popup-content {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    margin: 14px 16px !important;
+  }
+
+  .leaflet-popup-content strong {
+    font-size: 16px !important;
+  }
+
+  .leaflet-popup-content img {
+    max-width: 220px !important;
+    max-height: 160px !important;
+  }
+
+  .leaflet-popup-content a {
+    font-size: 14px !important;
+  }
+
+  .leaflet-popup-content div[style*="padding"] {
+    font-size: 14px !important;
+  }
+}
+
+/* Extra large screens: scale up even more */
+@media (min-width: 1920px) {
+  .leaflet-tooltip {
+    font-size: 16px !important;
+    padding: 8px 12px !important;
+  }
+
+  .leaflet-popup-content-wrapper {
+    max-width: 480px !important;
+  }
+
+  .leaflet-popup-content {
+    font-size: 16px !important;
+    margin: 16px 18px !important;
+  }
+
+  .leaflet-popup-content strong {
+    font-size: 18px !important;
+  }
+
+  .leaflet-popup-content img {
+    max-width: 250px !important;
+    max-height: 180px !important;
+  }
+
+  .leaflet-popup-content a {
+    font-size: 15px !important;
+  }
+}
+
