@@ -832,9 +832,15 @@ tbody tr:nth-child(odd) {
     min-width: 800px;
   }
 
-  /* Ensure table header stays sticky on mobile */
+  /* Adjust scroll margin for listings section on mobile */
+  .listings-table {
+    scroll-margin-top: 60px;
+  }
+
+  /* Disable sticky table header on mobile to prevent overlap issues */
   thead {
-    top: 48px;
+    position: relative;
+    top: 0;
   }
 
   /* Fix Leaflet popup sizing for mobile */
