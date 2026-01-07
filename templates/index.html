@@ -19,7 +19,12 @@
   </section>
 
   <section id="filters" class="filters">
-    <h2>Filters</h2>
+    <div class="filters__header">
+      <h2>Filters</h2>
+      <button type="button" class="filters__toggle" aria-label="Toggle filters" aria-expanded="true">
+        <span class="filters__toggle-icon"></span>
+      </button>
+    </div>
     <form method="get" class="filters__form">
       <div class="filter-group">
         <label for="price_min">Price from (THB)</label>
@@ -153,5 +158,40 @@
     <p>Feel free to reach out to us at: </p>
     <p><a href="mailto:contact@cm-rentals.com">contact@cm-rentals.com</a></p>
   </section>
+
+  <script>
+    (function() {
+      const filtersSection = document.getElementById('filters');
+      const toggleButton = document.querySelector('.filters__toggle');
+
+      if (!filtersSection || !toggleButton) return;
+
+      // Initialize: collapsed on mobile, expanded on desktop
+      function initializeFilters() {
+        const isMobile = window.matchMedia('(max-width: 960px)').matches;
+        const isExpanded = !isMobile;
+        filtersSection.setAttribute('aria-expanded', isExpanded);
+        toggleButton.setAttribute('aria-expanded', isExpanded);
+      }
+
+      // Toggle filters
+      toggleButton.addEventListener('click', function() {
+        const currentState = filtersSection.getAttribute('aria-expanded') === 'true';
+        const newState = !currentState;
+        filtersSection.setAttribute('aria-expanded', newState);
+        toggleButton.setAttribute('aria-expanded', newState);
+      });
+
+      // Initialize on load
+      initializeFilters();
+
+      // Re-initialize on window resize (with debounce)
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(initializeFilters, 250);
+      });
+    })();
+  </script>
 {% endblock %}
 

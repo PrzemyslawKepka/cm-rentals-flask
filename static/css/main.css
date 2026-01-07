@@ -190,11 +190,86 @@ a:hover {
   scroll-margin-top: calc(80px - 1.5rem);
 }
 
+.filters__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.filters__header h2 {
+  margin-bottom: 0;
+}
+
+.filters__toggle {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.filters__toggle-icon {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  display: block;
+}
+
+.filters__toggle-icon::before,
+.filters__toggle-icon::after {
+  content: '';
+  position: absolute;
+  background: #475569;
+  transition: transform 0.3s ease;
+}
+
+.filters__toggle-icon::before {
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.filters__toggle-icon::after {
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+}
+
+.filters[aria-expanded="false"] .filters__toggle-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.filters[aria-expanded="true"] .filters__toggle-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
 .filters__form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
   align-items: end;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+}
+
+.filters[aria-expanded="false"] .filters__form {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.filters[aria-expanded="true"] .filters__form {
+  max-height: 2000px;
+  opacity: 1;
 }
 
 .filter-group {
@@ -767,6 +842,34 @@ tbody tr:nth-child(odd) {
 
   .filters__form {
     grid-template-columns: 1fr;
+  }
+
+  /* Collapse filters by default on mobile */
+  .filters {
+    padding: 1rem;
+  }
+
+  .filters[aria-expanded="false"] .filters__form {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+  }
+
+  .filters[aria-expanded="true"] .filters__form {
+    max-height: 2000px;
+    opacity: 1;
+  }
+
+  .filters__header {
+    margin-bottom: 0;
+  }
+
+  .filters[aria-expanded="true"] .filters__header {
+    margin-bottom: 0.5rem;
+  }
+
+  .filters__header h2 {
+    font-size: 1.25rem;
   }
 
   .site-header__inner {
