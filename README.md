@@ -2,8 +2,7 @@
 
 A Flask web application helping expats, travellers and digital nomads find monthly rentals in Chiang Mai, Thailand.
 
-<img src="static/readme/main_screen_map.png" alt="Map" width="300" />
-<img src="static/readme/main_screen_properties_table.png" alt="Listings" width="300" />
+<img src="static/readme/main_screen_map.png" alt="Map" width="300" /> <img src="static/readme/main_screen_properties_table.png" alt="Listings" width="300" />
 
 **Part of a migration journey:** This is the production Flask version with SEO optimization. See the evolution story below for how this project developed from a personal tool to a public service, non-commercial product.
 
