@@ -770,19 +770,38 @@ tbody tr:nth-child(odd) {
   }
 
   .site-header__inner {
-    flex-direction: column;
-    gap: 1rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
   }
 
   .site-header__left {
-    flex-direction: column;
-    gap: 1rem;
-    width: 100%;
+    flex-direction: row;
+    gap: 0.75rem;
+    width: auto;
+    flex: 1;
+  }
+
+  .site-header__brand {
+    gap: 0.5rem;
+    font-size: 14px;
+  }
+
+  .site-header__brand img {
+    width: 32px;
+    height: 32px;
   }
 
   .site-header__nav {
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    font-size: 13px;
+  }
+
+  .site-header__nav-right {
+    font-size: 13px;
   }
 
   .privacy-container {
@@ -811,6 +830,11 @@ tbody tr:nth-child(odd) {
 
   table {
     min-width: 800px;
+  }
+
+  /* Ensure table header stays sticky on mobile */
+  thead {
+    top: 48px;
   }
 
   /* Fix Leaflet popup sizing for mobile */
