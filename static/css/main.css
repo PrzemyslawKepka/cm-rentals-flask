@@ -948,19 +948,32 @@ tbody tr:nth-child(odd) {
 
   /* Fix Leaflet popup sizing for mobile */
   .leaflet-popup-content-wrapper {
-    max-width: 250px !important;
+    max-width: 200px !important;
   }
 
   .leaflet-popup-content {
-    margin: 10px 12px !important;
-    font-size: 13px !important;
-    line-height: 1.4 !important;
+    margin: 8px 10px !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
   }
 
   .leaflet-popup-content img {
     max-width: 100% !important;
     height: auto !important;
-    max-height: 150px !important;
+    max-height: 100px !important;
+  }
+
+  .leaflet-popup-content strong {
+    font-size: 13px !important;
+  }
+
+  .leaflet-popup-content a {
+    font-size: 11px !important;
+  }
+
+  .leaflet-popup-content div[style*="padding:8px"] {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
   }
 
   /* Reduce header padding on mobile */
