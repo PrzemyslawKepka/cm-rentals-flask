@@ -190,11 +190,86 @@ a:hover {
   scroll-margin-top: calc(80px - 1.5rem);
 }
 
+.filters__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.filters__header h2 {
+  margin-bottom: 0;
+}
+
+.filters__toggle {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.filters__toggle-icon {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  display: block;
+}
+
+.filters__toggle-icon::before,
+.filters__toggle-icon::after {
+  content: '';
+  position: absolute;
+  background: #475569;
+  transition: transform 0.3s ease;
+}
+
+.filters__toggle-icon::before {
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.filters__toggle-icon::after {
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+}
+
+.filters[aria-expanded="false"] .filters__toggle-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.filters[aria-expanded="true"] .filters__toggle-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
 .filters__form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
   align-items: end;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+}
+
+.filters[aria-expanded="false"] .filters__form {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.filters[aria-expanded="true"] .filters__form {
+  max-height: 2000px;
+  opacity: 1;
 }
 
 .filter-group {
@@ -769,20 +844,67 @@ tbody tr:nth-child(odd) {
     grid-template-columns: 1fr;
   }
 
+  /* Collapse filters by default on mobile */
+  .filters {
+    padding: 1rem;
+  }
+
+  .filters[aria-expanded="false"] .filters__form {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+  }
+
+  .filters[aria-expanded="true"] .filters__form {
+    max-height: 2000px;
+    opacity: 1;
+  }
+
+  .filters__header {
+    margin-bottom: 0;
+  }
+
+  .filters[aria-expanded="true"] .filters__header {
+    margin-bottom: 0.5rem;
+  }
+
+  .filters__header h2 {
+    font-size: 1.25rem;
+  }
+
   .site-header__inner {
-    flex-direction: column;
-    gap: 1rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
   }
 
   .site-header__left {
-    flex-direction: column;
-    gap: 1rem;
-    width: 100%;
+    flex-direction: row;
+    gap: 0.75rem;
+    width: auto;
+    flex: 1;
+  }
+
+  .site-header__brand {
+    gap: 0.5rem;
+    font-size: 14px;
+  }
+
+  .site-header__brand img {
+    width: 32px;
+    height: 32px;
   }
 
   .site-header__nav {
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    font-size: 13px;
+  }
+
+  .site-header__nav-right {
+    font-size: 13px;
   }
 
   .privacy-container {
@@ -791,6 +913,144 @@ tbody tr:nth-child(odd) {
 
   .privacy-container h1 {
     font-size: 2rem;
+  }
+
+  /* Reduce map height for mobile */
+  .map-embed {
+    height: 400px;
+    max-height: 400px;
+  }
+
+  .map-embed > div {
+    max-height: 400px !important;
+  }
+
+  /* Make table horizontally scrollable on mobile */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 800px;
+  }
+
+  /* Adjust scroll margin for listings section on mobile */
+  .listings-table {
+    scroll-margin-top: 60px;
+  }
+
+  /* Disable sticky table header on mobile to prevent overlap issues */
+  thead {
+    position: relative;
+    top: 0;
+  }
+
+  /* Fix Leaflet popup sizing for mobile */
+  .leaflet-popup-content-wrapper {
+    max-width: 200px !important;
+  }
+
+  .leaflet-popup-content {
+    margin: 8px 10px !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+  .leaflet-popup-content img {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 100px !important;
+  }
+
+  .leaflet-popup-content strong {
+    font-size: 13px !important;
+  }
+
+  .leaflet-popup-content a {
+    font-size: 11px !important;
+  }
+
+  .leaflet-popup-content div[style*="padding:8px"] {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+
+  /* Reduce header padding on mobile */
+  .site-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .site-main {
+    padding: 1rem 1rem 3rem;
+  }
+}
+
+/* Large screens: scale up map tooltips and popups */
+@media (min-width: 1400px) {
+  /* Increase tooltip font size */
+  .leaflet-tooltip {
+    font-size: 15px !important;
+    padding: 6px 10px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Increase popup content size */
+  .leaflet-popup-content-wrapper {
+    max-width: 420px !important;
+  }
+
+  .leaflet-popup-content {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    margin: 14px 16px !important;
+  }
+
+  .leaflet-popup-content strong {
+    font-size: 16px !important;
+  }
+
+  .leaflet-popup-content img {
+    max-width: 220px !important;
+    max-height: 160px !important;
+  }
+
+  .leaflet-popup-content a {
+    font-size: 14px !important;
+  }
+
+  .leaflet-popup-content div[style*="padding"] {
+    font-size: 14px !important;
+  }
+}
+
+/* Extra large screens: scale up even more */
+@media (min-width: 1920px) {
+  .leaflet-tooltip {
+    font-size: 16px !important;
+    padding: 8px 12px !important;
+  }
+
+  .leaflet-popup-content-wrapper {
+    max-width: 480px !important;
+  }
+
+  .leaflet-popup-content {
+    font-size: 16px !important;
+    margin: 16px 18px !important;
+  }
+
+  .leaflet-popup-content strong {
+    font-size: 18px !important;
+  }
+
+  .leaflet-popup-content img {
+    max-width: 250px !important;
+    max-height: 180px !important;
+  }
+
+  .leaflet-popup-content a {
+    font-size: 15px !important;
   }
 }
 

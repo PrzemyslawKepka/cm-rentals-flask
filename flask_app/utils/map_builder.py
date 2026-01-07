@@ -74,7 +74,7 @@ def build_map_html(
 
         folium.Marker(
             location=[prop.latitude, prop.longitude],
-            popup=folium.Popup(popup_html, max_width=360),
+            popup=folium.Popup(popup_html, max_width=380),
             tooltip=tooltip_html,
             icon=icon,
         ).add_to(fmap)
@@ -122,6 +122,20 @@ def build_map_html(
             position: relative !important;
             display: block !important;
         }}
+
+        /* Mobile responsive: reduce map height */
+        @media (max-width: 960px) {{
+            .map-embed {{
+                height: 400px !important;
+                max-height: 400px !important;
+            }}
+            .map-embed .folium-map {{
+                max-height: 400px !important;
+            }}
+            .map-embed .leaflet-container {{
+                max-height: 400px !important;
+            }}
+        }}
     </style>
     """
     head_content += containment_css
@@ -155,7 +169,7 @@ def build_map_html(
 def _build_popup_html(prop: Property, detail_url: Optional[str]) -> str:
     image_html = ""
     if prop.image_url:
-        image_html = f'<img src="{prop.image_url}" alt="{prop.title}" style="width:180px;height:auto;border-radius:8px;margin-top:8px;">'
+        image_html = f'<img src="{prop.image_url}" alt="{prop.title}" style="width:100%;max-width:200px;height:auto;border-radius:8px;margin-top:8px;">'
 
     detail_button = ""
     if detail_url:
@@ -173,10 +187,7 @@ def _build_popup_html(prop: Property, detail_url: Optional[str]) -> str:
 
     status_line = ""
     if prop.status_label:
-        status_details = f" — {prop.status_details}" if prop.status_details else ""
-        status_line = (
-            f"<strong>Status:</strong> {prop.status_label}{status_details}<br>"
-        )
+        status_line = f"<strong>Status:</strong> {prop.status_label}<br>"
 
     description_line = ""
     if prop.description:
@@ -196,7 +207,7 @@ def _build_popup_html(prop: Property, detail_url: Optional[str]) -> str:
 
     return f"""
     <div style="font-size:14px; line-height:1.5;">
-        <strong>{prop.title}</strong><br>
+        <strong style="font-size:15px;">{prop.title}</strong><br>
         {price_line}
         {status_line}
         {description_line}
