@@ -1,0 +1,15 @@
+# robots.txt for CM-Rentals
+# https://cm-rentals.com
+
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Disallow admin/private areas if any exist in the future
+# Disallow: /admin/
+
+# Sitemap location
+Sitemap: https://cm-rentals.com/sitemap.xml
+
+# Crawl-delay (optional, uncomment if needed)
+# Crawl-delay: 1

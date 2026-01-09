@@ -19,7 +19,7 @@ bp = Blueprint("main", __name__)
 
 def _property_service() -> PropertyService:
     """Get property service from app extensions."""
-    service = current_app.extensions.get('property_service')
+    service = current_app.extensions.get("property_service")
     if not service:
         raise RuntimeError("Property service is not configured on the Flask app.")
     return service
@@ -34,7 +34,7 @@ def index():
 
     # Only fetch and show default location if enabled in config
     default_location = None
-    if current_app.config.get('SHOW_DEFAULT_LOCATION_ON_MAP', False):
+    if current_app.config.get("SHOW_DEFAULT_LOCATION_ON_MAP", False):
         default_location = service.get_default_location()
 
     query_min = _parse_int(request.args.get("price_min"))
@@ -91,7 +91,7 @@ def listing_detail(slug: str):
 
     # Only fetch and show default location if enabled in config
     default_location = None
-    if current_app.config.get('SHOW_DEFAULT_LOCATION_ON_MAP', False):
+    if current_app.config.get("SHOW_DEFAULT_LOCATION_ON_MAP", False):
         default_location = service.get_default_location()
 
     detail_urls = {listing.slug: url_for("main.listing_detail", slug=listing.slug)}
@@ -118,8 +118,20 @@ def privacy():
     return render_template("privacy.html")
 
 
+@bp.route("/robots.txt")
+def robots():
+    return current_app.send_static_file("robots.txt")
+
+
+@bp.route("/sitemap.xml")
+def sitemap():
+    return current_app.send_static_file("sitemap.xml")
+
+
 def _get_price_range(properties: Iterable[Property]) -> Tuple[int, int]:
-    prices: List[int] = [prop.price for prop in properties if isinstance(prop.price, int)]
+    prices: List[int] = [
+        prop.price for prop in properties if isinstance(prop.price, int)
+    ]
     if not prices:
         return (0, 0)
     return (min(prices), max(prices))
@@ -170,4 +182,3 @@ def _validate_statuses(statuses: list[str], valid_options: set[str]) -> list[str
         List containing only valid status values
     """
     return [s for s in statuses if s.lower() in {opt.lower() for opt in valid_options}]
-
