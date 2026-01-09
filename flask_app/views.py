@@ -4,6 +4,7 @@ from typing import Iterable, List, Tuple
 
 from flask import (
     Blueprint,
+    Response,
     abort,
     current_app,
     render_template,
@@ -125,7 +126,50 @@ def robots():
 
 @bp.route("/sitemap.xml")
 def sitemap():
-    return current_app.send_static_file("sitemap.xml")
+    """Generate dynamic sitemap with all property listings."""
+    service = _property_service()
+    all_properties = service.list_properties()
+
+    # Build sitemap XML
+    xml_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '',
+        '  <!-- Homepage -->',
+        '  <url>',
+        '    <loc>https://cm-rentals.com/</loc>',
+        '    <changefreq>daily</changefreq>',
+        '    <priority>1.0</priority>',
+        '  </url>',
+        '',
+        '  <!-- Privacy Policy -->',
+        '  <url>',
+        '    <loc>https://cm-rentals.com/privacy</loc>',
+        '    <changefreq>monthly</changefreq>',
+        '    <priority>0.3</priority>',
+        '  </url>',
+        '',
+        '  <!-- Property Listings -->',
+    ]
+
+    # Add all property listings
+    for prop in all_properties:
+        xml_lines.extend([
+            '  <url>',
+            f'    <loc>https://cm-rentals.com/listing/{prop.slug}</loc>',
+            '    <changefreq>weekly</changefreq>',
+            '    <priority>0.8</priority>',
+            '  </url>',
+        ])
+
+    xml_lines.extend([
+        '',
+        '</urlset>',
+    ])
+
+    sitemap_xml = '\n'.join(xml_lines)
+
+    return Response(sitemap_xml, mimetype='application/xml')
 
 
 def _get_price_range(properties: Iterable[Property]) -> Tuple[int, int]:
