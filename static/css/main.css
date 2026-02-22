@@ -128,13 +128,50 @@ a:hover {
   text-align: center;
 }
 
-.site-footer__left {
-  text-align: center;
+.site-footer__intro {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.4rem;
 }
 
-.site-footer__left p {
+.site-footer__columns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.site-footer__column {
+  text-align: center;
+  max-width: 200px;
+}
+
+.site-footer__column p {
   margin: 0 0 0.5rem 0;
   font-size: 1.4rem;
+}
+
+.site-footer__divider {
+  width: 1px;
+  height: 80px;
+  background-color: #e2e8f0;
+}
+
+.author-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.author-link:hover {
+  transform: scale(1.1);
+  text-decoration: none;
+}
+
+.author-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
 }
 
 .site-footer__bottom {
@@ -760,6 +797,14 @@ tbody tr:nth-child(odd) {
   color: #334155;
 }
 
+.privacy-container h4 {
+  font-size: 1.1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #475569;
+  font-weight: 600;
+}
+
 .privacy-section {
   margin-bottom: 1.5rem;
 }
@@ -830,6 +875,18 @@ tbody tr:nth-child(odd) {
 @media (max-width: 960px) {
   .site-footer__content {
     padding: 0 1rem 2rem;
+  }
+
+  .site-footer__columns {
+    gap: 1rem;
+  }
+
+  .site-footer__column {
+    max-width: 140px;
+  }
+
+  .site-footer__divider {
+    height: 100px;
   }
 
   .listing-summary {
