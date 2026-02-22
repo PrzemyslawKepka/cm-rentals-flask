@@ -31,7 +31,7 @@
     {% block map_head %}{% endblock %}
     {% block extra_head %}{% endblock %}
   </head>
-  <body>
+  <body class="{% block body_class %}{% endblock %}">
     <header class="site-header">
       <div class="site-header__inner">
         <div class="site-header__left">

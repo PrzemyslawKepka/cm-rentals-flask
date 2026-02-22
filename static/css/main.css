@@ -878,6 +878,44 @@ tbody tr:nth-child(odd) {
   text-decoration: underline;
 }
 
+/* Privacy page - smaller text */
+.page-privacy {
+  font-size: 14px;
+}
+
+.page-privacy .site-footer {
+  font-size: 14px;
+  padding: 1.5rem 1rem;
+}
+
+.page-privacy .site-footer__intro,
+.page-privacy .site-footer__column p {
+  font-size: 13px;
+}
+
+.page-privacy .site-footer__bottom p {
+  font-size: 12px;
+}
+
+.page-privacy .site-footer__columns {
+  gap: 1.5rem;
+}
+
+.page-privacy .site-footer__column {
+  max-width: 160px;
+  min-height: 80px;
+}
+
+.page-privacy .site-footer__divider {
+  height: 60px;
+}
+
+.page-privacy .author-logo,
+.page-privacy .github-link svg {
+  width: 32px;
+  height: 32px;
+}
+
 @media (max-width: 960px) {
   .site-footer__content {
     padding: 0 1rem 2rem;
