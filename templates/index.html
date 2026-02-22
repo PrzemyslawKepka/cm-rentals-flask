@@ -100,7 +100,9 @@
               <td>
                 <div class="listing-summary">
                   {% if listing.image_url %}
-                    <img src="{{ listing.image_url }}" alt="{{ listing.title }}">
+                    <a href="{{ url_for('main.listing_detail', slug=listing.slug) }}">
+                      <img src="{{ listing.image_url }}" alt="{{ listing.title }}">
+                    </a>
                   {% endif %}
                   <div>
                     <a class="listing-title-link" href="{{ url_for('main.listing_detail', slug=listing.slug) }}">
