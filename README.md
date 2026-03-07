@@ -196,7 +196,7 @@ MIT License - See [LICENSE](LICENSE) file for details.
 
 ## Author
 
-Built by [Przemysław Kępka](https://pk-data-solutions.com)
+Built by [Przemysław Kępka](https://przemek-kepka.com)
 
 - GitHub: [@PrzemyslawKepka](https://github.com/PrzemyslawKepka)
-- Portfolio: [pk-data-solutions.com](https://pk-data-solutions.com)
+- Portfolio: [przemek-kepka.com](https://przemek-kepka.com)
