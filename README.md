@@ -46,6 +46,8 @@ Both versions use the same Supabase database, just different frontends.
 
 ## Tech Stack
 
+[![CM-Rentals (Flask): tech stack diagram made with tekyous.dev](https://img.tekyous.dev/d/DDXa08EvHXnDlV6eh4AzLw/v1.VZHdSsNAEIVfZRlBFFKhd6V3opQKFoqCN1JkmkzSJbs76_4Ua8m7uxuNSS_P5Mw352zOULPTGGAJgdoTRz-rJDYONRRwJOclG1jOCwgyKEquh83shUxA5cXNSqFvb5OxcRyth-X7GWSVTGgtjCv3vSpZsUuKNDlUVf7OrPIS2FM4pDMF1BkIu67442hM1BG0SVJci0cMOAH69nQBQ1Ohh10yRB9Yj6lqVjLmXgZ1xq0GXaINfU94MiGlK4M8kngmrBUFkUOI2rEW2yGnLHt3o3hPSVonS2maNGFL5sNzdCVBN_aofhMPPXKBPXqalLhazBdlvZgW8dEOLss-NI78p5o8ziEN89WRu_6fDFjH_f7APINXMec8UPg25C66v21fxVGi0LJ1d9FDlx6qkeYrmxTHKv0cR-n-rvsB.png)](https://tekyous.dev/builder?utm_source=mcp&utm_medium=readme#doc=v1.VZHdSsNAEIVfZRlBFFKhd6V3opQKFoqCN1JkmkzSJbs76_4Ua8m7uxuNSS_P5Mw352zOULPTGGAJgdoTRz-rJDYONRRwJOclG1jOCwgyKEquh83shUxA5cXNSqFvb5OxcRyth-X7GWSVTGgtjCv3vSpZsUuKNDlUVf7OrPIS2FM4pDMF1BkIu67442hM1BG0SVJci0cMOAH69nQBQ1Ohh10yRB9Yj6lqVjLmXgZ1xq0GXaINfU94MiGlK4M8kngmrBUFkUOI2rEW2yGnLHt3o3hPSVonS2maNGFL5sNzdCVBN_aofhMPPXKBPXqalLhazBdlvZgW8dEOLss-NI78p5o8ziEN89WRu_6fDFjH_f7APINXMec8UPg25C66v21fxVGi0LJ1d9FDlx6qkeYrmxTHKv0cR-n-rvsB)
+
 - **Backend:** Flask + Supabase (PostgreSQL)
 - **Frontend:** Jinja2 templates + Folium for maps
 - **Hosting:** mikr.us VPS with Nginx reverse proxy
