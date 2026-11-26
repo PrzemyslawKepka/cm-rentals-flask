@@ -46,7 +46,7 @@ Both versions use the same Supabase database, just different frontends.
 
 ## Tech Stack
 
-[![CM-Rentals (Flask): tech stack diagram made with tekyous.dev](static/readme/tech_stack_diagram.png)](https://tekyous.dev/builder?utm_source=mcp&utm_medium=readme#doc=v1.VZHBSgMxEIZfJYwgCluhnkpvohQVC0XBixQZd7Nt3CQTkkmxlj6DR4--hvhS-ggmreu2x8n-8___N7uCmrxBhiGwbJYUQ69SOPNooICF9EGRhWG_AFasZVKdj3u30jLqII5GGkNznIQzT9EFGD6sQFVJhM5Bt3K2mUrS5NMkjfSoq_ydSOclcEuep5gC6mwIxQqCjrOknbPReRUdb3rAtbLPeCpYGqeRZYD1dF38hRpMFbrUcRrFobhAxp300Cz3ktFWGGCaBDEwmQ6hJq1iPoJFk-1G7dyVubKcUEpWCyluJNZassglRO3JiEkLpcqN-ufj_ev78y09OK9KZTMfOWkfA0Vfyl2Satu5JckITxjkDsbBoD8o68EuSohuq-p85hQ4B3VWl_8vrZOnjXFr051e8quVfg_4fnInFgqFUY0_ien46TozZV-ySFOs0u_zOX-6_gU)
+[![CM-Rentals (Flask): tech stack diagram made with tekyous.dev](static/readme/tech_stack_diagram.png)](https://tekyous.dev/builder?utm_source=mcp&utm_medium=readme#doc=v1.VZHBSgMxEIZfJYwgCluhnkpvohQVC0XBixQZd7Pb2CQTkkmxlj6DR4--hvhS-ggmreu2x5n98___N7uCmrxBhiGwnC8phl6lsPFooICF9EGRhWG_AFasZVKdj3u30jLqII5GGsP8OAlRq8ZmC3JpajxFF2D4sAJVpS26vG0NzjZTSZp8mqSRHnWVvxPp_AjckmcptIA620OxgqBjk7QzNjo_RcebVnCt7DOeCpbGaWQZYD1dF3-hBlOFLnWcRnEoLpBxJz3Ml3vJaCsMME2CGJhMh1CTVjGfxKLJdqN27spcWU4oJauFFDcSay1Z5BKi9mTEpIVS5Ub98_H-9f35lhbOq1LZzEdO2sdA0Zdyl6Tadm5JMsITBrmDcTDoD8p6sIsSotuqOp8ZBc5BndXl_6Z18rQxbm2600t-tdLvAd9P7sRCoTBq7k9iOn66TqPsSxZpilX6fT7nT9e_)
 
 *Tech stack diagram made with [Tekyous](https://tekyous.dev?utm_source=mcp&utm_medium=readme), a tech stack builder and developer tools directory. Click the image to view or edit it in the builder.*
 
